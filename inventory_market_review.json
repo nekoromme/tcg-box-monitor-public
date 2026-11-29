@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "reviewedAt": 1795373401924,
-  "nextReviewAt": 1795978201924,
+  "reviewedAt": 1795980748200,
+  "nextReviewAt": 1796585548200,
   "scope": "監視店の在庫履歴。市場全体の成約価格ではありません。候補の提示のみで停止・再開はしません。",
   "products": [
     {
@@ -26,6 +26,13 @@
       "evidence": []
     },
     {
+      "productId": "pokemon-/ex/m7/",
+      "name": "ハドウシーカー",
+      "status": "insufficient_evidence",
+      "reason": "継続在庫の根拠不足。現在の設定を維持",
+      "evidence": []
+    },
+    {
       "productId": "pokemon-m6",
       "name": "ストームエメラルダ",
       "status": "insufficient_evidence",
@@ -42,20 +49,6 @@
     {
       "productId": "pokemon-m4",
       "name": "ニンジャスピナー",
-      "status": "insufficient_evidence",
-      "reason": "継続在庫の根拠不足。現在の設定を維持",
-      "evidence": []
-    },
-    {
-      "productId": "pokemon-m3",
-      "name": "ムニキスゼロ",
-      "status": "insufficient_evidence",
-      "reason": "継続在庫の根拠不足。現在の設定を維持",
-      "evidence": []
-    },
-    {
-      "productId": "pokemon-/ex/m7/",
-      "name": "ハドウシーカー",
       "status": "insufficient_evidence",
       "reason": "継続在庫の根拠不足。現在の設定を維持",
       "evidence": []
@@ -112,17 +105,9 @@
     {
       "productId": "gundam-gd06",
       "name": "Stardust Trails[GD06]",
-      "status": "pause_candidate",
-      "reason": "定価105%以下の在庫を同一店で24時間以上・3回以上観測",
-      "evidence": [
-        {
-          "url": "https://www.advantagetcg.jp/product/137359",
-          "price": 6000,
-          "from": 1794647436872,
-          "through": 1795372830020,
-          "samples": 312
-        }
-      ]
+      "status": "insufficient_evidence",
+      "reason": "継続在庫の根拠不足。現在の設定を維持",
+      "evidence": []
     },
     {
       "productId": "gundam-eb01",
@@ -195,6 +180,13 @@
       "evidence": []
     },
     {
+      "productId": "dragonball-st02",
+      "name": "STORY BOOSTER 02 [ST02]",
+      "status": "insufficient_evidence",
+      "reason": "継続在庫の根拠不足。現在の設定を維持",
+      "evidence": []
+    },
+    {
       "productId": "dragonball-fb12",
       "name": "REACH THE GOD [FB12]",
       "status": "insufficient_evidence",
@@ -210,23 +202,23 @@
         {
           "url": "https://www.cardmax.jp/shop/shopdetail.html?brandcode=000000234238&search=%A5%CF%A5%A4%A5%DA%A5%EA%A5%A2%A5%B7%A5%C6%A5%A3&sort=",
           "price": 5280,
-          "from": 1793038494477,
-          "through": 1795371706513,
-          "samples": 712
+          "from": 1795544995363,
+          "through": 1795980745668,
+          "samples": 138
         },
         {
           "url": "https://www.cardmax.jp/shop/shopdetail.html?brandcode=000000234238&search=BOX&sort=",
           "price": 5280,
-          "from": 1793038397606,
-          "through": 1795371903847,
-          "samples": 711
+          "from": 1795545516558,
+          "through": 1795979740484,
+          "samples": 137
         },
         {
           "url": "https://www.advantagetcg.jp/product/135961",
-          "price": 3700,
-          "from": 1794393762040,
-          "through": 1795372657152,
-          "samples": 412
+          "price": 3000,
+          "from": 1795772521898,
+          "through": 1795979599396,
+          "samples": 89
         }
       ]
     },
@@ -240,8 +232,8 @@
           "url": "https://www.torecolo.jp/shop/g/g4904810093589/",
           "price": 5280,
           "from": 1795171843378,
-          "through": 1795372861006,
-          "samples": 86
+          "through": 1795979677816,
+          "samples": 343
         }
       ]
     },
@@ -254,9 +246,9 @@
         {
           "url": "https://www.torecolo.jp/shop/g/g4904810093565/",
           "price": 5280,
-          "from": 1795084751535,
-          "through": 1795372701600,
-          "samples": 121
+          "from": 1795502061479,
+          "through": 1795979123031,
+          "samples": 203
         }
       ]
     },
@@ -277,9 +269,24 @@
     {
       "productId": "yugioh-/japan/products/rv02/",
       "name": "REVOLUTION BOOSTER - 方界・マリンセス・ゴーストリック -",
-      "status": "insufficient_evidence",
-      "reason": "継続在庫の根拠不足。現在の設定を維持",
-      "evidence": []
+      "status": "pause_candidate",
+      "reason": "定価105%以下の在庫を同一店で24時間以上・3回以上観測",
+      "evidence": [
+        {
+          "url": "https://www.cardmax.jp/shop/shopdetail.html?brandcode=000000236145&search=REVOLUTION+BOOSTER+-+%CA%FD%B3%A6%A1%A6%A5%DE%A5%EA%A5%F3%A5%BB%A5%B9%A1%A6%A5%B4%A1%BC%A5%B9%A5%C8%A5%EA%A5%C3%A5%AF+-&sort=",
+          "price": 3960,
+          "from": 1795543971605,
+          "through": 1795979567391,
+          "samples": 138
+        },
+        {
+          "url": "https://www.cardmax.jp/shop/shopdetail.html?brandcode=000000236145&search=BOX&sort=",
+          "price": 3960,
+          "from": 1795544064877,
+          "through": 1795979979717,
+          "samples": 138
+        }
+      ]
     },
     {
       "productId": "yugioh-/japan/products/imph/",
