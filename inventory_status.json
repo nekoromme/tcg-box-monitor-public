@@ -1,8 +1,8 @@
 {
-  "generatedAt": 1796464396166,
+  "generatedAt": 1796464425782,
   "prices": {
     "version": 1,
-    "checkedAt": 1796464352628,
+    "checkedAt": 1796464421117,
     "records": {
       "onepiece-eb-04": {
         "parserVersion": 2,
@@ -229,8 +229,8 @@
             "kind": "observed_box_quantity"
           }
         ],
-        "nextCheckAt": 1796455110299,
-        "lastAttemptAt": 1796433510299,
+        "nextCheckAt": 1796486021117,
+        "lastAttemptAt": 1796464421117,
         "lastAttemptStatus": "quantity_unconfirmed"
       },
       "yugioh-/japan/products/yac1/": {
@@ -995,8 +995,8 @@
             "kind": "observed_box_quantity"
           }
         ],
-        "nextCheckAt": 1796455110299,
-        "lastAttemptAt": 1796433510299,
+        "nextCheckAt": 1796486021117,
+        "lastAttemptAt": 1796464421117,
         "lastAttemptStatus": "quantity_unconfirmed"
       },
       "dragonball-fb09": {
@@ -1394,18 +1394,6 @@
       }
     },
     "log": [
-      {
-        "at": 1795991515893,
-        "productId": "gundam-gd07",
-        "status": "price_unpublished",
-        "boxPrice": null
-      },
-      {
-        "at": 1795991515893,
-        "productId": "dragonball-st02",
-        "status": "quantity_unconfirmed",
-        "boxPrice": null
-      },
       {
         "at": 1795991515893,
         "productId": "yugioh-/japan/products/",
@@ -2833,6 +2821,18 @@
         "productId": "dragonball-st01",
         "status": "quantity_unconfirmed",
         "boxPrice": null
+      },
+      {
+        "at": 1796464421117,
+        "productId": "dragonball-fb10",
+        "status": "quantity_unconfirmed",
+        "boxPrice": null
+      },
+      {
+        "at": 1796464421117,
+        "productId": "dragonball-fb12",
+        "status": "quantity_unconfirmed",
+        "boxPrice": null
       }
     ]
   },
@@ -3178,7 +3178,7 @@
     ]
   },
   "cadence": {
-    "checkedAt": 1796464396165,
+    "checkedAt": 1796464425781,
     "notificationDelay": {
       "samples": 0,
       "medianMs": null,
@@ -3190,7 +3190,7 @@
         "pages": 6,
         "minSeconds": 202,
         "maxSeconds": 384,
-        "nextAt": 1796464395803,
+        "nextAt": 1796464513251,
         "errors": 2
       },
       {
@@ -3206,7 +3206,7 @@
         "pages": 5,
         "minSeconds": 202,
         "maxSeconds": 384,
-        "nextAt": 1796464384867,
+        "nextAt": 1796464546434,
         "errors": 0
       },
       {
@@ -3262,7 +3262,7 @@
         "pages": 1,
         "minSeconds": 2463,
         "maxSeconds": 2463,
-        "nextAt": 1796464368388,
+        "nextAt": 1796466882922,
         "errors": 0
       },
       {
@@ -3406,7 +3406,7 @@
         "pages": 7,
         "minSeconds": 2463,
         "maxSeconds": 3168,
-        "nextAt": 1796464398188,
+        "nextAt": 1796464524312,
         "errors": 2
       },
       {
@@ -3511,7 +3511,7 @@
   "notificationPolicy": {
     "version": 1,
     "reviewedAt": "2026-10-04T12:08:00+09:00",
-    "verifiedAt": 1796464396163,
+    "verifiedAt": 1796464425780,
     "sourceUrl": "https://github.com/nekoromme/tcg-box-monitor-public/blob/main/config/inventory-notification-policy.json",
     "productSettings": {
       "gundam-gd01": {
@@ -6000,7 +6000,7 @@
         "error": "掲載一覧の確認失敗（売切れとは判定しません）",
         "mode": "waiting",
         "reason": "掲載一覧の確認失敗（売切れとは判定しません）",
-        "intervalMs": 1393306,
+        "intervalMs": 1363720,
         "storeName": "メディアワールド本店"
       },
       "papy": {
@@ -37403,8 +37403,8 @@
   },
   "enabled": true,
   "notificationConfigured": true,
-  "lastTick": 1796464382163,
-  "lastCompletedAt": 1796464389028,
+  "lastTick": 1796464419112,
+  "lastCompletedAt": 1796464420489,
   "load": {
     "activePages": 71,
     "waitingPages": 0,
@@ -37446,8 +37446,8 @@
       }
     },
     "enabled": true,
-    "lastSync": 1796464352094,
-    "nextSync": 1796471552094,
+    "lastSync": 1796464420615,
+    "nextSync": 1796471620615,
     "error": "",
     "lastFailure": {
       "at": 1791050218649,
@@ -39252,12 +39252,6 @@
     ],
     "log": [
       {
-        "at": 1795867950513,
-        "kind": "catalog",
-        "count": 39,
-        "added": []
-      },
-      {
         "at": 1795872677921,
         "kind": "catalog",
         "count": 39,
@@ -39853,6 +39847,12 @@
       },
       {
         "at": 1796464352094,
+        "kind": "catalog",
+        "count": 40,
+        "added": []
+      },
+      {
+        "at": 1796464420615,
         "kind": "catalog",
         "count": 40,
         "added": []
@@ -44441,13 +44441,13 @@
       "episodes": {
         "956d1cf9-469b-48ef-904c-22dcc1743cc5": {
           "active": false,
-          "negatives": 23504,
+          "negatives": 23505,
           "lastEvent": 0
         }
       },
-      "nextAt": 1796464395803,
+      "nextAt": 1796464621941,
       "failures": 0,
-      "lastChecked": 1796464193803,
+      "lastChecked": 1796464419941,
       "lastGood": {
         "title": "【ボックス販売】ガンダムCG Newtype Rising【GD01】",
         "price": 5808,
@@ -45166,11 +45166,11 @@
           "comparable": true,
           "priceDecision": "通知上限6,098円以下",
           "at": 1796412836633,
-          "lastAt": 1796464193803,
-          "samples": 225
+          "lastAt": 1796464419941,
+          "samples": 226
         }
       ],
-      "lastGoodAt": 1796464193803,
+      "lastGoodAt": 1796464419941,
       "priceDecisions": {
         "956d1cf9-469b-48ef-904c-22dcc1743cc5": {
           "referencePrice": 5808,
@@ -45180,14 +45180,14 @@
           "shippingIncluded": false,
           "status": "within_limit",
           "reason": "通知上限6,098円以下",
-          "at": 1796464193803
+          "at": 1796464419941
         }
       },
       "availabilityTiming": {
         "firstObservedAt": 1791078093552,
         "stock": "out_of_stock",
-        "lastAt": 1796464193803,
-        "lastUnavailableAt": 1796464193803
+        "lastAt": 1796464419941,
+        "lastUnavailableAt": 1796464419941
       },
       "monitorStatus": "監視中",
       "monitorActive": true,
@@ -46175,13 +46175,13 @@
       "episodes": {
         "0758b3b5-7592-4003-b9aa-6c07f31afb8d": {
           "active": false,
-          "negatives": 2165,
+          "negatives": 2166,
           "lastEvent": 0
         }
       },
-      "nextAt": 1796464368388,
+      "nextAt": 1796466882922,
       "failures": 0,
-      "lastChecked": 1796461905388,
+      "lastChecked": 1796464419922,
       "lastGood": {
         "title": "★お一人様1点限り（同一住所など重複注文は全キャンセルします。）★ONE PIECEカードゲーム ブースターパック 世界最強の戦士【OP-17】 BOX 2026年8月22日発売",
         "price": 5781,
@@ -46242,11 +46242,11 @@
           "comparable": true,
           "priceDecision": "通知上限6,048円以下",
           "at": 1796238997713,
-          "lastAt": 1796461905388,
-          "samples": 92
+          "lastAt": 1796464419922,
+          "samples": 93
         }
       ],
-      "lastGoodAt": 1796461905388,
+      "lastGoodAt": 1796464419922,
       "priceDecisions": {
         "0758b3b5-7592-4003-b9aa-6c07f31afb8d": {
           "referencePrice": 5760,
@@ -46256,14 +46256,14 @@
           "shippingIncluded": false,
           "status": "within_limit",
           "reason": "通知上限6,048円以下",
-          "at": 1796461905388
+          "at": 1796464419922
         }
       },
       "availabilityTiming": {
         "firstObservedAt": 1791078197818,
         "stock": "out_of_stock",
-        "lastAt": 1796461905388,
-        "lastUnavailableAt": 1796461905388
+        "lastAt": 1796464419922,
+        "lastUnavailableAt": 1796464419922
       },
       "monitorStatus": "監視中",
       "monitorActive": true,
@@ -50554,13 +50554,13 @@
       "episodes": {
         "572f8064-fc81-4ac3-a3dd-8224b48c64fd": {
           "active": false,
-          "negatives": 1236,
+          "negatives": 1237,
           "lastEvent": 1793152896275
         }
       },
-      "nextAt": 1796464398188,
+      "nextAt": 1796467012179,
       "failures": 0,
-      "lastChecked": 1796461806188,
+      "lastChecked": 1796464420179,
       "lastGood": {
         "title": "ディズニー・ロルカナ・TCG 日本語版 ブースターパック ハイペリアシティ BOX ｜ シュリンク付き 未開封 Disney lorcana",
         "price": 5280,
@@ -50587,11 +50587,11 @@
           "comparable": true,
           "priceDecision": "通知上限5,544円以下",
           "at": 1793420379604,
-          "lastAt": 1796461806188,
-          "samples": 1236
+          "lastAt": 1796464420179,
+          "samples": 1237
         }
       ],
-      "lastGoodAt": 1796461806188,
+      "lastGoodAt": 1796464420179,
       "priceDecisions": {
         "572f8064-fc81-4ac3-a3dd-8224b48c64fd": {
           "referencePrice": 5280,
@@ -50601,14 +50601,14 @@
           "shippingIncluded": false,
           "status": "within_limit",
           "reason": "通知上限5,544円以下",
-          "at": 1796461806188
+          "at": 1796464420179
         }
       },
       "availabilityTiming": {
         "firstObservedAt": 1791078304531,
         "firstAvailableAt": 1791078304531,
         "stock": "out_of_stock",
-        "lastAt": 1796461806188,
+        "lastAt": 1796464420179,
         "lastAvailableAt": 1793418150925,
         "lastSale": {
           "at": 1793420379604,
@@ -50620,7 +50620,7 @@
           "durationLowerMs": 265254650,
           "durationUpperMs": 269783638
         },
-        "lastUnavailableAt": 1796461806188
+        "lastUnavailableAt": 1796464420179
       },
       "focusUntil": 1793154696275,
       "focusReason": "購入不可から購入可能への変化",
@@ -51291,13 +51291,13 @@
       "episodes": {
         "28c5e09d-cea2-41c9-8c9a-c402fb07374b": {
           "active": false,
-          "negatives": 17447,
+          "negatives": 17448,
           "lastEvent": 0
         }
       },
-      "nextAt": 1796464384867,
+      "nextAt": 1796464708481,
       "failures": 0,
-      "lastChecked": 1796464096867,
+      "lastChecked": 1796464420481,
       "lastGood": {
         "title": "拡張パック　30th CELEBRATION　BOX【ポケモンカードゲーム】",
         "price": 7200,
@@ -51518,11 +51518,11 @@
           "priceDecision": "通知上限14,400円以下",
           "identityDecision": "通常拡張商品の1BOX表記を確認",
           "at": 1796238708520,
-          "lastAt": 1796464096867,
-          "samples": 723
+          "lastAt": 1796464420481,
+          "samples": 724
         }
       ],
-      "lastGoodAt": 1796464096867,
+      "lastGoodAt": 1796464420481,
       "priceDecisions": {
         "28c5e09d-cea2-41c9-8c9a-c402fb07374b": {
           "referencePrice": 7200,
@@ -51532,14 +51532,14 @@
           "shippingIncluded": false,
           "status": "within_limit",
           "reason": "通知上限14,400円以下",
-          "at": 1796464096867
+          "at": 1796464420481
         }
       },
       "availabilityTiming": {
         "firstObservedAt": 1791078092857,
         "stock": "out_of_stock",
-        "lastAt": 1796464096867,
-        "lastUnavailableAt": 1796464096867
+        "lastAt": 1796464420481,
+        "lastUnavailableAt": 1796464420481
       },
       "monitorStatus": "監視中",
       "monitorActive": true,
@@ -64001,13 +64001,6 @@
     }
   ],
   "runs": [
-    {
-      "at": 1796431943392,
-      "checked": 3,
-      "discovered": null,
-      "targets": 135,
-      "errors": 17
-    },
     {
       "at": 1796431975180,
       "checked": 5,
@@ -78285,6 +78278,13 @@
         },
         "error": ""
       },
+      "targets": 135,
+      "errors": 18
+    },
+    {
+      "at": 1796464419112,
+      "checked": 4,
+      "discovered": null,
       "targets": 135,
       "errors": 18
     }
