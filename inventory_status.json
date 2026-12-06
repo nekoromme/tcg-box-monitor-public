@@ -1,8 +1,8 @@
 {
-  "generatedAt": 1796519742317,
+  "generatedAt": 1796519772771,
   "prices": {
     "version": 1,
-    "checkedAt": 1796519699543,
+    "checkedAt": 1796519769177,
     "records": {
       "onepiece-eb-04": {
         "parserVersion": 2,
@@ -229,8 +229,8 @@
             "kind": "observed_box_quantity"
           }
         ],
-        "nextCheckAt": 1796518510502,
-        "lastAttemptAt": 1796496910502,
+        "nextCheckAt": 1796541369177,
+        "lastAttemptAt": 1796519769177,
         "lastAttemptStatus": "quantity_unconfirmed"
       },
       "yugioh-/japan/products/yac1/": {
@@ -995,8 +995,8 @@
             "kind": "observed_box_quantity"
           }
         ],
-        "nextCheckAt": 1796518510502,
-        "lastAttemptAt": 1796496910502,
+        "nextCheckAt": 1796541369177,
+        "lastAttemptAt": 1796519769177,
         "lastAttemptStatus": "quantity_unconfirmed"
       },
       "dragonball-fb09": {
@@ -1394,18 +1394,6 @@
       }
     },
     "log": [
-      {
-        "at": 1796059181953,
-        "productId": "yugioh-/japan/products/",
-        "status": "identity_unconfirmed",
-        "boxPrice": null
-      },
-      {
-        "at": 1796059181953,
-        "productId": "pokemon-m6a",
-        "status": "quantity_unconfirmed",
-        "boxPrice": null
-      },
       {
         "at": 1796059181953,
         "productId": "pokemon-m6",
@@ -2833,6 +2821,18 @@
         "productId": "dragonball-st01",
         "status": "quantity_unconfirmed",
         "boxPrice": null
+      },
+      {
+        "at": 1796519769177,
+        "productId": "dragonball-fb10",
+        "status": "quantity_unconfirmed",
+        "boxPrice": null
+      },
+      {
+        "at": 1796519769177,
+        "productId": "dragonball-fb12",
+        "status": "quantity_unconfirmed",
+        "boxPrice": null
       }
     ]
   },
@@ -3178,7 +3178,7 @@
     ]
   },
   "cadence": {
-    "checkedAt": 1796519742316,
+    "checkedAt": 1796519772770,
     "notificationDelay": {
       "samples": 0,
       "medianMs": null,
@@ -3190,7 +3190,7 @@
         "pages": 6,
         "minSeconds": 202,
         "maxSeconds": 384,
-        "nextAt": 1796519750270,
+        "nextAt": 1796519849283,
         "errors": 2
       },
       {
@@ -3198,7 +3198,7 @@
         "pages": 3,
         "minSeconds": 202,
         "maxSeconds": 384,
-        "nextAt": 1796519736185,
+        "nextAt": 1796519882754,
         "errors": 2
       },
       {
@@ -3206,7 +3206,7 @@
         "pages": 5,
         "minSeconds": 202,
         "maxSeconds": 384,
-        "nextAt": 1796519706082,
+        "nextAt": 1796519813872,
         "errors": 0
       },
       {
@@ -3278,7 +3278,7 @@
         "pages": 1,
         "minSeconds": 2463,
         "maxSeconds": 2463,
-        "nextAt": 1796519755948,
+        "nextAt": 1796521564386,
         "errors": 1
       },
       {
@@ -3511,7 +3511,7 @@
   "notificationPolicy": {
     "version": 1,
     "reviewedAt": "2026-10-04T12:08:00+09:00",
-    "verifiedAt": 1796519742315,
+    "verifiedAt": 1796519772768,
     "sourceUrl": "https://github.com/nekoromme/tcg-box-monitor-public/blob/main/config/inventory-notification-policy.json",
     "productSettings": {
       "gundam-gd01": {
@@ -37353,9 +37353,9 @@
     "budget": {
       "day": 20793,
       "group": 330,
-      "fallback": 371
+      "fallback": 372
     },
-    "nextFallbackAt": 1796519730479,
+    "nextFallbackAt": 1796519882986,
     "policy": {
       "version": 1,
       "normalMs": 1800000,
@@ -37378,8 +37378,8 @@
   },
   "enabled": true,
   "notificationConfigured": true,
-  "lastTick": 1796519729125,
-  "lastCompletedAt": 1796519732985,
+  "lastTick": 1796519762986,
+  "lastCompletedAt": 1796519768601,
   "load": {
     "activePages": 71,
     "waitingPages": 0,
@@ -37390,8 +37390,8 @@
   "error": "",
   "storage": {
     "format": "monitor-gzip-v1",
-    "uncompressedBytes": 1816574,
-    "compressedBytes": 156805,
+    "uncompressedBytes": 1816721,
+    "compressedBytes": 156820,
     "chunks": 3
   },
   "deliveryHealth": {
@@ -37421,8 +37421,8 @@
       }
     },
     "enabled": true,
-    "lastSync": 1796519699109,
-    "nextSync": 1796526899109,
+    "lastSync": 1796519768719,
+    "nextSync": 1796526968719,
     "error": "",
     "lastFailure": {
       "at": 1791050218649,
@@ -39227,12 +39227,6 @@
     ],
     "log": [
       {
-        "at": 1795926280798,
-        "kind": "catalog",
-        "count": 39,
-        "added": []
-      },
-      {
         "at": 1795933510045,
         "kind": "catalog",
         "count": 39,
@@ -39828,6 +39822,12 @@
       },
       {
         "at": 1796519699109,
+        "kind": "catalog",
+        "count": 40,
+        "added": []
+      },
+      {
+        "at": 1796519768719,
         "kind": "catalog",
         "count": 40,
         "added": []
@@ -43418,13 +43418,13 @@
       "episodes": {
         "0cffc351-4771-4c54-9159-44f554d95760": {
           "active": false,
-          "negatives": 15241,
+          "negatives": 15242,
           "lastEvent": 0
         }
       },
-      "nextAt": 1796519736185,
+      "nextAt": 1796520148294,
       "failures": 0,
-      "lastChecked": 1796519352185,
+      "lastChecked": 1796519764294,
       "lastGood": {
         "title": "ガンダムカードゲーム ブースターパック Freedom Ascension GD05 BOX ｜ フリーダム アセンション 未開封 GUNDAM",
         "price": 6800,
@@ -43627,11 +43627,11 @@
           "comparable": true,
           "priceDecision": "通知上限6,300円を超過",
           "at": 1796118159604,
-          "lastAt": 1796519352185,
-          "samples": 987
+          "lastAt": 1796519764294,
+          "samples": 988
         }
       ],
-      "lastGoodAt": 1796519352185,
+      "lastGoodAt": 1796519764294,
       "priceDecisions": {
         "0cffc351-4771-4c54-9159-44f554d95760": {
           "referencePrice": 6000,
@@ -43641,14 +43641,14 @@
           "shippingIncluded": false,
           "status": "over_limit",
           "reason": "通知上限6,300円を超過",
-          "at": 1796519352185
+          "at": 1796519764294
         }
       },
       "availabilityTiming": {
         "firstObservedAt": 1791078129094,
         "stock": "out_of_stock",
-        "lastAt": 1796519352185,
-        "lastUnavailableAt": 1796519352185,
+        "lastAt": 1796519764294,
+        "lastUnavailableAt": 1796519764294,
         "firstAvailableAt": 1791324806385,
         "lastAvailableAt": 1795522480475,
         "lastSale": {
@@ -46499,9 +46499,9 @@
           "lastEvent": 0
         }
       },
-      "nextAt": 1796519755948,
-      "failures": 881,
-      "lastChecked": 1796517955948,
+      "nextAt": 1796521564386,
+      "failures": 882,
+      "lastChecked": 1796519764386,
       "lastGood": {
         "title": "神の島の冒険【OP-15】(1BOX・24パック入)ワンピースカードゲーム[新品商品]",
         "price": 5280,
@@ -46552,8 +46552,8 @@
           "kind": "error",
           "reason": "商品ページ HTTP 404",
           "at": 1794920336771,
-          "lastAt": 1796517955948,
-          "samples": 881
+          "lastAt": 1796519764386,
+          "samples": 882
         }
       ],
       "lastGoodAt": 1794917899329,
@@ -51232,13 +51232,13 @@
       "episodes": {
         "28c5e09d-cea2-41c9-8c9a-c402fb07374b": {
           "active": false,
-          "negatives": 17623,
+          "negatives": 17624,
           "lastEvent": 0
         }
       },
-      "nextAt": 1796519706082,
+      "nextAt": 1796520052434,
       "failures": 0,
-      "lastChecked": 1796519418082,
+      "lastChecked": 1796519764434,
       "lastGood": {
         "title": "拡張パック　30th CELEBRATION　BOX【ポケモンカードゲーム】",
         "price": 7200,
@@ -51459,11 +51459,11 @@
           "priceDecision": "通知上限14,400円以下",
           "identityDecision": "通常拡張商品の1BOX表記を確認",
           "at": 1796238708520,
-          "lastAt": 1796519418082,
-          "samples": 899
+          "lastAt": 1796519764434,
+          "samples": 900
         }
       ],
-      "lastGoodAt": 1796519418082,
+      "lastGoodAt": 1796519764434,
       "priceDecisions": {
         "28c5e09d-cea2-41c9-8c9a-c402fb07374b": {
           "referencePrice": 7200,
@@ -51473,14 +51473,14 @@
           "shippingIncluded": false,
           "status": "within_limit",
           "reason": "通知上限14,400円以下",
-          "at": 1796519418082
+          "at": 1796519764434
         }
       },
       "availabilityTiming": {
         "firstObservedAt": 1791078092857,
         "stock": "out_of_stock",
-        "lastAt": 1796519418082,
-        "lastUnavailableAt": 1796519418082
+        "lastAt": 1796519764434,
+        "lastUnavailableAt": 1796519764434
       },
       "monitorStatus": "監視中",
       "monitorActive": true,
@@ -53115,13 +53115,13 @@
       "episodes": {
         "956d1cf9-469b-48ef-904c-22dcc1743cc5": {
           "active": false,
-          "negatives": 22731,
+          "negatives": 22732,
           "lastEvent": 0
         }
       },
-      "nextAt": 1796519750270,
+      "nextAt": 1796519966385,
       "failures": 0,
-      "lastChecked": 1796519548270,
+      "lastChecked": 1796519764385,
       "lastGood": {
         "title": "ブースターパック「Newtype Rising」 1BOX(*24パック入り*) [ _250046939 ]",
         "price": 5800,
@@ -53153,7 +53153,7 @@
           "shippingIncluded": false,
           "status": "within_limit",
           "reason": "通知上限6,098円以下",
-          "at": 1796519548270
+          "at": 1796519764385
         }
       },
       "history": [
@@ -53317,17 +53317,17 @@
           "comparable": true,
           "priceDecision": "通知上限6,098円以下",
           "at": 1795542923589,
-          "lastAt": 1796519548270,
-          "samples": 4314
+          "lastAt": 1796519764385,
+          "samples": 4315
         }
       ],
       "availabilityTiming": {
         "firstObservedAt": 1791372079169,
         "stock": "out_of_stock",
-        "lastAt": 1796519548270,
-        "lastUnavailableAt": 1796519548270
+        "lastAt": 1796519764385,
+        "lastUnavailableAt": 1796519764385
       },
-      "lastGoodAt": 1796519548270,
+      "lastGoodAt": 1796519764385,
       "monitorStatus": "監視中",
       "monitorActive": true,
       "intervalSeconds": 202,
@@ -64005,13 +64005,6 @@
     }
   ],
   "runs": [
-    {
-      "at": 1796487204884,
-      "checked": 1,
-      "discovered": null,
-      "targets": 135,
-      "errors": 18
-    },
     {
       "at": 1796487235971,
       "checked": 2,
@@ -78348,6 +78341,23 @@
           "requests": 2,
           "status": "ok",
           "previousAt": 1796516074698
+        },
+        "error": ""
+      },
+      "targets": 135,
+      "errors": 18
+    },
+    {
+      "at": 1796519762986,
+      "checked": 4,
+      "discovered": {
+        "ruleId": "7c07540f-817a-4ce6-a67c-d38898607805",
+        "storeId": "193",
+        "result": {
+          "at": 1796519762986,
+          "status": "no_hit",
+          "matched": 0,
+          "registered": 0
         },
         "error": ""
       },
