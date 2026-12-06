@@ -1,8 +1,8 @@
 {
-  "generatedAt": 1796549315388,
+  "generatedAt": 1796549372800,
   "prices": {
     "version": 1,
-    "checkedAt": 1796549271526,
+    "checkedAt": 1796549337874,
     "records": {
       "onepiece-eb-04": {
         "parserVersion": 2,
@@ -229,8 +229,8 @@
             "kind": "observed_box_quantity"
           }
         ],
-        "nextCheckAt": 1796541369177,
-        "lastAttemptAt": 1796519769177,
+        "nextCheckAt": 1796570937874,
+        "lastAttemptAt": 1796549337874,
         "lastAttemptStatus": "quantity_unconfirmed"
       },
       "yugioh-/japan/products/yac1/": {
@@ -995,8 +995,8 @@
             "kind": "observed_box_quantity"
           }
         ],
-        "nextCheckAt": 1796541369177,
-        "lastAttemptAt": 1796519769177,
+        "nextCheckAt": 1796570937874,
+        "lastAttemptAt": 1796549337874,
         "lastAttemptStatus": "quantity_unconfirmed"
       },
       "dragonball-fb09": {
@@ -1394,18 +1394,6 @@
       }
     },
     "log": [
-      {
-        "at": 1796081948368,
-        "productId": "pokemon-m5",
-        "status": "quantity_unconfirmed",
-        "boxPrice": null
-      },
-      {
-        "at": 1796081948368,
-        "productId": "pokemon-m4",
-        "status": "quantity_unconfirmed",
-        "boxPrice": null
-      },
       {
         "at": 1796081948368,
         "productId": "onepiece-op-18",
@@ -2833,6 +2821,18 @@
         "productId": "dragonball-st01",
         "status": "quantity_unconfirmed",
         "boxPrice": null
+      },
+      {
+        "at": 1796549337874,
+        "productId": "dragonball-fb10",
+        "status": "quantity_unconfirmed",
+        "boxPrice": null
+      },
+      {
+        "at": 1796549337874,
+        "productId": "dragonball-fb12",
+        "status": "quantity_unconfirmed",
+        "boxPrice": null
       }
     ]
   },
@@ -3178,7 +3178,7 @@
     ]
   },
   "cadence": {
-    "checkedAt": 1796549315387,
+    "checkedAt": 1796549372799,
     "notificationDelay": {
       "samples": 0,
       "medianMs": null,
@@ -3206,7 +3206,7 @@
         "pages": 5,
         "minSeconds": 202,
         "maxSeconds": 384,
-        "nextAt": 1796549330022,
+        "nextAt": 1796549402387,
         "errors": 0
       },
       {
@@ -3511,7 +3511,7 @@
   "notificationPolicy": {
     "version": 1,
     "reviewedAt": "2026-10-04T12:08:00+09:00",
-    "verifiedAt": 1796549315385,
+    "verifiedAt": 1796549372798,
     "sourceUrl": "https://github.com/nekoromme/tcg-box-monitor-public/blob/main/config/inventory-notification-policy.json",
     "productSettings": {
       "gundam-gd01": {
@@ -37361,9 +37361,9 @@
     "budget": {
       "day": 20793,
       "group": 590,
-      "fallback": 609
+      "fallback": 610
     },
-    "nextFallbackAt": 1796549254766,
+    "nextFallbackAt": 1796549454670,
     "policy": {
       "version": 1,
       "normalMs": 1800000,
@@ -37386,8 +37386,8 @@
   },
   "enabled": true,
   "notificationConfigured": true,
-  "lastTick": 1796549300991,
-  "lastCompletedAt": 1796549304617,
+  "lastTick": 1796549367356,
+  "lastCompletedAt": 1796549368775,
   "load": {
     "activePages": 71,
     "waitingPages": 0,
@@ -37398,8 +37398,8 @@
   "error": "",
   "storage": {
     "format": "monitor-gzip-v1",
-    "uncompressedBytes": 1816019,
-    "compressedBytes": 156625,
+    "uncompressedBytes": 1816136,
+    "compressedBytes": 156622,
     "chunks": 3
   },
   "deliveryHealth": {
@@ -37429,8 +37429,8 @@
       }
     },
     "enabled": true,
-    "lastSync": 1796549270955,
-    "nextSync": 1796556470955,
+    "lastSync": 1796549337296,
+    "nextSync": 1796556537296,
     "error": "",
     "lastFailure": {
       "at": 1791050218649,
@@ -39236,14 +39236,6 @@
     "log": [
       {
         "at": 1795963347460,
-        "kind": "pricing",
-        "products": [
-          "dragonball-st02"
-        ],
-        "defaultPercent": 105
-      },
-      {
-        "at": 1795963347460,
         "kind": "catalog",
         "count": 40,
         "added": [
@@ -39836,6 +39828,12 @@
       },
       {
         "at": 1796549270955,
+        "kind": "catalog",
+        "count": 40,
+        "added": []
+      },
+      {
+        "at": 1796549337296,
         "kind": "catalog",
         "count": 40,
         "added": []
@@ -52791,13 +52789,13 @@
       "episodes": {
         "28c5e09d-cea2-41c9-8c9a-c402fb07374b": {
           "active": false,
-          "negatives": 16720,
+          "negatives": 16721,
           "lastEvent": 0
         }
       },
-      "nextAt": 1796549330022,
+      "nextAt": 1796549656768,
       "failures": 0,
-      "lastChecked": 1796549042022,
+      "lastChecked": 1796549368768,
       "lastGood": {
         "title": "拡張パック　30th CELEBRATION　BOX【ポケモンカードゲーム】",
         "price": 7200,
@@ -52843,7 +52841,7 @@
           "shippingIncluded": false,
           "status": "within_limit",
           "reason": "通知上限14,400円以下",
-          "at": 1796549042022
+          "at": 1796549368768
         }
       },
       "history": [
@@ -53078,17 +53076,17 @@
           "priceDecision": "通知上限14,400円以下",
           "identityDecision": "通常拡張商品の1BOX表記を確認",
           "at": 1796238609876,
-          "lastAt": 1796549042022,
-          "samples": 995
+          "lastAt": 1796549368768,
+          "samples": 996
         }
       ],
       "availabilityTiming": {
         "firstObservedAt": 1791298569073,
         "stock": "out_of_stock",
-        "lastAt": 1796549042022,
-        "lastUnavailableAt": 1796549042022
+        "lastAt": 1796549368768,
+        "lastUnavailableAt": 1796549368768
       },
-      "lastGoodAt": 1796549042022,
+      "lastGoodAt": 1796549368768,
       "monitorStatus": "監視中",
       "monitorActive": true,
       "intervalSeconds": 288,
@@ -64005,20 +64003,6 @@
     }
   ],
   "runs": [
-    {
-      "at": 1796516959838,
-      "checked": 1,
-      "discovered": null,
-      "targets": 135,
-      "errors": 16
-    },
-    {
-      "at": 1796516990697,
-      "checked": 0,
-      "discovered": null,
-      "targets": 135,
-      "errors": 16
-    },
     {
       "at": 1796517020854,
       "checked": 0,
@@ -78191,6 +78175,30 @@
         },
         "error": ""
       },
+      "targets": 135,
+      "errors": 16
+    },
+    {
+      "at": 1796549334670,
+      "checked": 0,
+      "discovered": {
+        "ruleId": "9f5f4558-ad74-446c-9908-c497cdec71e2",
+        "storeId": "cardmax",
+        "result": {
+          "at": 1796549334670,
+          "status": "ok",
+          "matched": 1,
+          "registered": 0
+        },
+        "error": ""
+      },
+      "targets": 135,
+      "errors": 16
+    },
+    {
+      "at": 1796549367356,
+      "checked": 1,
+      "discovered": null,
       "targets": 135,
       "errors": 16
     }
