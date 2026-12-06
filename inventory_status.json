@@ -1,8 +1,8 @@
 {
-  "generatedAt": 1796580933248,
+  "generatedAt": 1796580961833,
   "prices": {
     "version": 1,
-    "checkedAt": 1796580890270,
+    "checkedAt": 1796580958704,
     "records": {
       "onepiece-eb-04": {
         "parserVersion": 2,
@@ -229,8 +229,8 @@
             "kind": "observed_box_quantity"
           }
         ],
-        "nextCheckAt": 1796570937874,
-        "lastAttemptAt": 1796549337874,
+        "nextCheckAt": 1796602558704,
+        "lastAttemptAt": 1796580958704,
         "lastAttemptStatus": "quantity_unconfirmed"
       },
       "yugioh-/japan/products/yac1/": {
@@ -995,8 +995,8 @@
             "kind": "observed_box_quantity"
           }
         ],
-        "nextCheckAt": 1796570937874,
-        "lastAttemptAt": 1796549337874,
+        "nextCheckAt": 1796602558704,
+        "lastAttemptAt": 1796580958704,
         "lastAttemptStatus": "quantity_unconfirmed"
       },
       "dragonball-fb09": {
@@ -1394,18 +1394,6 @@
       }
     },
     "log": [
-      {
-        "at": 1796113434539,
-        "productId": "onepiece-op-18",
-        "status": "quantity_unconfirmed",
-        "boxPrice": null
-      },
-      {
-        "at": 1796113434539,
-        "productId": "onepiece-eb-05",
-        "status": "quantity_unconfirmed",
-        "boxPrice": null
-      },
       {
         "at": 1796113434539,
         "productId": "onepiece-op-17",
@@ -2833,6 +2821,18 @@
         "productId": "dragonball-st01",
         "status": "quantity_unconfirmed",
         "boxPrice": null
+      },
+      {
+        "at": 1796580958704,
+        "productId": "dragonball-fb10",
+        "status": "quantity_unconfirmed",
+        "boxPrice": null
+      },
+      {
+        "at": 1796580958704,
+        "productId": "dragonball-fb12",
+        "status": "quantity_unconfirmed",
+        "boxPrice": null
       }
     ]
   },
@@ -3178,7 +3178,7 @@
     ]
   },
   "cadence": {
-    "checkedAt": 1796580933247,
+    "checkedAt": 1796580961832,
     "notificationDelay": {
       "samples": 0,
       "medianMs": null,
@@ -3198,7 +3198,7 @@
         "pages": 3,
         "minSeconds": 202,
         "maxSeconds": 384,
-        "nextAt": 1796580935810,
+        "nextAt": 1796581339542,
         "errors": 2
       },
       {
@@ -3511,7 +3511,7 @@
   "notificationPolicy": {
     "version": 1,
     "reviewedAt": "2026-10-04T12:08:00+09:00",
-    "verifiedAt": 1796580933246,
+    "verifiedAt": 1796580961831,
     "sourceUrl": "https://github.com/nekoromme/tcg-box-monitor-public/blob/main/config/inventory-notification-policy.json",
     "productSettings": {
       "gundam-gd01": {
@@ -6009,7 +6009,7 @@
         "error": "掲載一覧の確認失敗（売切れとは判定しません）",
         "mode": "waiting",
         "reason": "掲載一覧の確認失敗（売切れとは判定しません）",
-        "intervalMs": 2276443,
+        "intervalMs": 2248059,
         "storeName": "メディアワールド本店"
       },
       "papy": {
@@ -6304,29 +6304,29 @@
       },
       "torezamu": {
         "storeId": "torezamu",
-        "nextAt": 1796580928371,
+        "nextAt": 1796584553860,
         "createdAt": 1791078090716,
-        "successes": 1575,
+        "successes": 1576,
         "failures": 0,
         "rapidSales": [],
         "sources": [
           {
             "url": "https://www.torezamunet.com/product-list?keyword=BOX",
             "role": "search",
-            "depth": 4,
-            "nextUrl": null,
-            "lastAt": 1796577330619
+            "depth": 1,
+            "nextUrl": "https://www.torezamunet.com/product-list?keyword=BOX&page=2",
+            "lastAt": 1796580957216
           },
           {
             "url": "https://www.torezamunet.com/product-list?keyword=%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9",
             "role": "alternate",
             "depth": 1,
             "nextUrl": null,
-            "lastAt": 1796573715904
+            "lastAt": 1796580957980
           }
         ],
-        "sourceCursor": 1,
-        "lastAttemptAt": 1796577328371,
+        "sourceCursor": 0,
+        "lastAttemptAt": 1796580953860,
         "lastResult": {
           "matched": 0,
           "registered": 0,
@@ -6342,20 +6342,20 @@
               "order": "search"
             },
             {
-              "url": "https://www.torezamunet.com/product-list?keyword=BOX&page=4",
-              "head": false,
-              "productLinks": 3,
+              "url": "https://www.torezamunet.com/product-list?keyword=%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9",
+              "head": true,
+              "productLinks": 17,
               "scope": "read",
               "hasMore": false,
               "depthLimited": false,
-              "order": "search"
+              "order": "alternate"
             }
           ],
           "requests": 2,
           "status": "ok",
-          "previousAt": 1796573711861
+          "previousAt": 1796577328371
         },
-        "lastAt": 1796577328371,
+        "lastAt": 1796580953860,
         "retryAt": 0,
         "error": "",
         "mode": "quiet",
@@ -6601,40 +6601,6 @@
       }
     },
     "log": [
-      {
-        "kind": "listing",
-        "storeId": "papy",
-        "matched": 1,
-        "registered": 0,
-        "limited": 0,
-        "pages": [
-          {
-            "url": "https://papysougouten.ocnk.net/product-list?keyword=BOX",
-            "head": true,
-            "productLinks": 60,
-            "scope": "read",
-            "hasMore": true,
-            "depthLimited": false,
-            "order": "search"
-          },
-          {
-            "url": "https://papysougouten.ocnk.net/product-list?keyword=BOX&page=2",
-            "head": false,
-            "productLinks": 54,
-            "scope": "read",
-            "hasMore": false,
-            "depthLimited": false,
-            "order": "search"
-          }
-        ],
-        "requests": 2,
-        "status": "ok",
-        "previousAt": 1796387802289,
-        "mode": "quiet",
-        "reason": "取得範囲で24時間以上、対象ページの追加なし",
-        "nextAt": 1796395016035,
-        "at": 1796391416035
-      },
       {
         "kind": "listing",
         "storeId": "advantage1",
@@ -37371,11 +37337,45 @@
         "reason": "取得範囲で24時間以上、対象ページの追加なし",
         "nextAt": 1796584519844,
         "at": 1796580919844
+      },
+      {
+        "kind": "listing",
+        "storeId": "torezamu",
+        "matched": 0,
+        "registered": 0,
+        "limited": 0,
+        "pages": [
+          {
+            "url": "https://www.torezamunet.com/product-list?keyword=BOX",
+            "head": true,
+            "productLinks": 60,
+            "scope": "read",
+            "hasMore": true,
+            "depthLimited": false,
+            "order": "search"
+          },
+          {
+            "url": "https://www.torezamunet.com/product-list?keyword=%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9",
+            "head": true,
+            "productLinks": 17,
+            "scope": "read",
+            "hasMore": false,
+            "depthLimited": false,
+            "order": "alternate"
+          }
+        ],
+        "requests": 2,
+        "status": "ok",
+        "previousAt": 1796577328371,
+        "mode": "quiet",
+        "reason": "取得範囲で24時間以上、対象ページの追加なし",
+        "nextAt": 1796584553860,
+        "at": 1796580953860
       }
     ],
     "budget": {
       "day": 20794,
-      "group": 107,
+      "group": 109,
       "fallback": 115
     },
     "nextFallbackAt": 1796580969369,
@@ -37401,8 +37401,8 @@
   },
   "enabled": true,
   "notificationConfigured": true,
-  "lastTick": 1796580919844,
-  "lastCompletedAt": 1796580923858,
+  "lastTick": 1796580953860,
+  "lastCompletedAt": 1796580957980,
   "load": {
     "activePages": 71,
     "waitingPages": 0,
@@ -37413,8 +37413,8 @@
   "error": "",
   "storage": {
     "format": "monitor-gzip-v1",
-    "uncompressedBytes": 1822789,
-    "compressedBytes": 156653,
+    "uncompressedBytes": 1822894,
+    "compressedBytes": 156624,
     "chunks": 3
   },
   "deliveryHealth": {
@@ -37444,8 +37444,8 @@
       }
     },
     "enabled": true,
-    "lastSync": 1796580889802,
-    "nextSync": 1796588089802,
+    "lastSync": 1796580958095,
+    "nextSync": 1796588158095,
     "error": "",
     "lastFailure": {
       "at": 1791050218649,
@@ -39250,12 +39250,6 @@
     ],
     "log": [
       {
-        "at": 1795991515265,
-        "kind": "catalog",
-        "count": 40,
-        "added": []
-      },
-      {
         "at": 1795998728613,
         "kind": "catalog",
         "count": 40,
@@ -39847,6 +39841,12 @@
       },
       {
         "at": 1796580889802,
+        "kind": "catalog",
+        "count": 40,
+        "added": []
+      },
+      {
+        "at": 1796580958095,
         "kind": "catalog",
         "count": 40,
         "added": []
@@ -43437,13 +43437,13 @@
       "episodes": {
         "0cffc351-4771-4c54-9159-44f554d95760": {
           "active": false,
-          "negatives": 15392,
+          "negatives": 15393,
           "lastEvent": 0
         }
       },
-      "nextAt": 1796580935810,
+      "nextAt": 1796581339542,
       "failures": 0,
-      "lastChecked": 1796580551810,
+      "lastChecked": 1796580955542,
       "lastGood": {
         "title": "ガンダムカードゲーム ブースターパック Freedom Ascension GD05 BOX ｜ フリーダム アセンション 未開封 GUNDAM",
         "price": 6800,
@@ -43646,11 +43646,11 @@
           "comparable": true,
           "priceDecision": "通知上限6,300円を超過",
           "at": 1796118159604,
-          "lastAt": 1796580551810,
-          "samples": 1138
+          "lastAt": 1796580955542,
+          "samples": 1139
         }
       ],
-      "lastGoodAt": 1796580551810,
+      "lastGoodAt": 1796580955542,
       "priceDecisions": {
         "0cffc351-4771-4c54-9159-44f554d95760": {
           "referencePrice": 6000,
@@ -43660,14 +43660,14 @@
           "shippingIncluded": false,
           "status": "over_limit",
           "reason": "通知上限6,300円を超過",
-          "at": 1796580551810
+          "at": 1796580955542
         }
       },
       "availabilityTiming": {
         "firstObservedAt": 1791078129094,
         "stock": "out_of_stock",
-        "lastAt": 1796580551810,
-        "lastUnavailableAt": 1796580551810,
+        "lastAt": 1796580955542,
+        "lastUnavailableAt": 1796580955542,
         "firstAvailableAt": 1791324806385,
         "lastAvailableAt": 1795522480475,
         "lastSale": {
@@ -64147,45 +64147,6 @@
   ],
   "runs": [
     {
-      "at": 1796548295479,
-      "checked": 1,
-      "discovered": {
-        "storeId": "tier1_op",
-        "mode": "store-listing",
-        "result": {
-          "matched": 0,
-          "registered": 0,
-          "limited": 0,
-          "pages": [
-            {
-              "url": "https://tier-one-onepiece.jp/view/search?search_keyword=BOX&sort=order",
-              "head": true,
-              "productLinks": 48,
-              "scope": "read",
-              "hasMore": true,
-              "depthLimited": false,
-              "order": "sorted"
-            },
-            {
-              "url": "https://tier-one-onepiece.jp/view/search?page=2&search_keyword=BOX&sort=order",
-              "head": false,
-              "productLinks": 3,
-              "scope": "read",
-              "hasMore": false,
-              "depthLimited": false,
-              "order": "sorted"
-            }
-          ],
-          "requests": 2,
-          "status": "ok",
-          "previousAt": 1796544664221
-        },
-        "error": ""
-      },
-      "targets": 135,
-      "errors": 16
-    },
-    {
       "at": 1796548329285,
       "checked": 1,
       "discovered": {
@@ -78573,6 +78534,45 @@
           "requests": 2,
           "status": "ok",
           "previousAt": 1796577295412
+        },
+        "error": ""
+      },
+      "targets": 135,
+      "errors": 17
+    },
+    {
+      "at": 1796580953860,
+      "checked": 1,
+      "discovered": {
+        "storeId": "torezamu",
+        "mode": "store-listing",
+        "result": {
+          "matched": 0,
+          "registered": 0,
+          "limited": 0,
+          "pages": [
+            {
+              "url": "https://www.torezamunet.com/product-list?keyword=BOX",
+              "head": true,
+              "productLinks": 60,
+              "scope": "read",
+              "hasMore": true,
+              "depthLimited": false,
+              "order": "search"
+            },
+            {
+              "url": "https://www.torezamunet.com/product-list?keyword=%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9",
+              "head": true,
+              "productLinks": 17,
+              "scope": "read",
+              "hasMore": false,
+              "depthLimited": false,
+              "order": "alternate"
+            }
+          ],
+          "requests": 2,
+          "status": "ok",
+          "previousAt": 1796577328371
         },
         "error": ""
       },
