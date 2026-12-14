@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "reviewedAt": 1796603734233,
-  "nextReviewAt": 1797208534233,
+  "reviewedAt": 1797236014414,
+  "nextReviewAt": 1797840814414,
   "scope": "監視店の在庫履歴。市場全体の成約価格ではありません。候補の提示のみで停止・再開はしません。",
   "products": [
     {
@@ -105,9 +105,17 @@
     {
       "productId": "gundam-gd06",
       "name": "Stardust Trails[GD06]",
-      "status": "insufficient_evidence",
-      "reason": "継続在庫の根拠不足。現在の設定を維持",
-      "evidence": []
+      "status": "pause_candidate",
+      "reason": "定価105%以下の在庫を同一店で24時間以上・3回以上観測",
+      "evidence": [
+        {
+          "url": "https://store.shopping.yahoo.co.jp/suns-online-store/2j-m7v4-ghoz.html",
+          "price": 6300,
+          "from": 1797090003722,
+          "through": 1797235293874,
+          "samples": 62
+        }
+      ]
     },
     {
       "productId": "gundam-eb01",
@@ -145,6 +153,13 @@
       "evidence": []
     },
     {
+      "productId": "dragonball-fb12",
+      "name": "REACH THE GOD [FB12]",
+      "status": "insufficient_evidence",
+      "reason": "継続在庫の根拠不足。現在の設定を維持",
+      "evidence": []
+    },
+    {
       "productId": "dragonball-fb11",
       "name": "BRIGHTNESS OF HOPE",
       "status": "insufficient_evidence",
@@ -173,22 +188,8 @@
       "evidence": []
     },
     {
-      "productId": "dragonball-fb08",
-      "name": "誇り高き戦闘民族 [FB08]",
-      "status": "insufficient_evidence",
-      "reason": "継続在庫の根拠不足。現在の設定を維持",
-      "evidence": []
-    },
-    {
       "productId": "dragonball-st02",
       "name": "STORY BOOSTER 02 [ST02]",
-      "status": "insufficient_evidence",
-      "reason": "継続在庫の根拠不足。現在の設定を維持",
-      "evidence": []
-    },
-    {
-      "productId": "dragonball-fb12",
-      "name": "REACH THE GOD [FB12]",
       "status": "insufficient_evidence",
       "reason": "継続在庫の根拠不足。現在の設定を維持",
       "evidence": []
@@ -203,15 +204,15 @@
           "url": "https://www.cardmax.jp/shop/shopdetail.html?brandcode=000000234238&search=%A5%CF%A5%A4%A5%DA%A5%EA%A5%A2%A5%B7%A5%C6%A5%A3&sort=",
           "price": 5280,
           "from": 1796239092643,
-          "through": 1796601525597,
-          "samples": 116
+          "through": 1797233012431,
+          "samples": 310
         },
         {
           "url": "https://www.cardmax.jp/shop/shopdetail.html?brandcode=000000234238&search=BOX&sort=",
           "price": 5280,
           "from": 1796238129130,
-          "through": 1796603515103,
-          "samples": 118
+          "through": 1797233214375,
+          "samples": 311
         }
       ]
     },
@@ -224,9 +225,9 @@
         {
           "url": "https://www.torecolo.jp/shop/g/g4904810093589/",
           "price": 5280,
-          "from": 1796175892971,
-          "through": 1796603581219,
-          "samples": 176
+          "from": 1796906951196,
+          "through": 1797234789367,
+          "samples": 133
         }
       ]
     },
@@ -240,8 +241,8 @@
           "url": "https://www.torecolo.jp/shop/g/g4904810093565/",
           "price": 5280,
           "from": 1796176313251,
-          "through": 1796603678476,
-          "samples": 177
+          "through": 1797234928280,
+          "samples": 431
         }
       ]
     },
@@ -260,6 +261,13 @@
       "evidence": []
     },
     {
+      "productId": "lorcana-/products/disneylorcana/product/intotheinkdark/boosterpack/",
+      "name": "INTO THE INKDARK 悪役暗躍・インクダーク",
+      "status": "insufficient_evidence",
+      "reason": "継続在庫の根拠不足。現在の設定を維持",
+      "evidence": []
+    },
+    {
       "productId": "yugioh-/japan/products/rv02/",
       "name": "REVOLUTION BOOSTER - 方界・マリンセス・ゴーストリック -",
       "status": "pause_candidate",
@@ -268,16 +276,16 @@
         {
           "url": "https://www.cardmax.jp/shop/shopdetail.html?brandcode=000000236145&search=REVOLUTION+BOOSTER+-+%CA%FD%B3%A6%A1%A6%A5%DE%A5%EA%A5%F3%A5%BB%A5%B9%A1%A6%A5%B4%A1%BC%A5%B9%A5%C8%A5%EA%A5%C3%A5%AF+-&sort=",
           "price": 3960,
-          "from": 1796237930853,
-          "through": 1796603614869,
-          "samples": 118
+          "from": 1796744303452,
+          "through": 1797233278633,
+          "samples": 150
         },
         {
           "url": "https://www.cardmax.jp/shop/shopdetail.html?brandcode=000000236145&search=BOX&sort=",
           "price": 3960,
           "from": 1796237996708,
-          "through": 1796601066496,
-          "samples": 116
+          "through": 1797233434997,
+          "samples": 310
         }
       ]
     },
