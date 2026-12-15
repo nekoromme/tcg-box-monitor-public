@@ -38,6 +38,10 @@ OCR_RETENTION_DAYS = 90
 DELIVERY_RETENTION_DAYS = 730
 HTTP_CACHE_RETENTION_DAYS = 90
 OCR_COMPRESSION_MIN_BYTES = 100_000
+# The two OCR caches are rebuildable. Bound each together with its metadata,
+# independent of the Git limit and without touching delivery/calendar history.
+OCR_CACHE_BUDGET_BYTES = 16 * 1024 * 1024
+
 
 
 def _pack_ocr_caches(data: dict[str, Any]) -> dict[str, Any]:
@@ -74,6 +78,36 @@ def _unpack_ocr_caches(data: dict[str, Any]) -> None:
                 or data.get(name)):
             raise ValueError("monitor_stateのOCR圧縮内容が不正です")
         data[name] = restored
+
+
+def _trim_ocr_cache(
+    cache: dict[str, Any], metadata: dict[str, Any], budget: int,
+) -> None:
+    def size(key: str) -> int:
+        # Count both on-disk entries before compression, including key duplication.
+        return sum(
+            len(json.dumps({key: table[key]}, ensure_ascii=False,
+                           separators=(",", ":")).encode("utf-8"))
+            for table in (cache, metadata) if key in table
+        )
+
+    def updated_at(key: str) -> datetime:
+        record = metadata.get(key)
+        stamp = _timestamp(record.get("updated_at")) if isinstance(record, dict) else None
+        return stamp or datetime.min.replace(tzinfo=UTC)
+
+    keys = cache.keys() | metadata.keys()
+    sizes = {key: size(key) for key in keys}
+    remaining = sum(sizes.values())
+    if remaining <= budget:
+        return
+    # Evict oldest first; malformed/missing timestamps are the least useful.
+    for key in sorted(keys, key=lambda key: (updated_at(key), key)):
+        cache.pop(key, None)
+        metadata.pop(key, None)
+        remaining -= sizes[key]
+        if remaining <= budget:
+            break
 
 
 def _default_data() -> dict[str, Any]:
@@ -246,6 +280,7 @@ class MonitorState:
                 if updated_at and updated_at < ocr_cutoff:
                     provider_cache.pop(cache_key, None)
                     del provider_meta[cache_key]
+            _trim_ocr_cache(provider_cache, provider_meta, OCR_CACHE_BUDGET_BYTES)
         for cache_key, record in list(ocr_pending.items()):
             updated_at = (
                 _timestamp(record.get("last_seen_at"))

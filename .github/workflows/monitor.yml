@@ -34,8 +34,8 @@ concurrency:
 jobs:
   monitor:
     runs-on: ubuntu-latest
-    # The first public-X pass fills its image cache; retain time for state saving.
-    timeout-minutes: 90
+    # Leave time for the final state push if collection exceeds its own deadline.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -148,6 +148,21 @@ jobs:
           GOOGLE_CALENDAR_ID: ${{ secrets.GOOGLE_CALENDAR_ID }}
         run: python -m tcg_monitor.lottery_state_repair "$MONITOR_STATE_PATH"
 
+      - name: Compact oversized OCR cache before live collection
+        if: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.mode == 'run' }}
+        run: |
+          python - "$MONITOR_STATE_PATH" <<'PYCODE'
+          from pathlib import Path
+          import sys
+          from tcg_monitor.state import MonitorState
+
+          path = Path(sys.argv[1])
+          before = path.stat().st_size
+          if before > 60 * 1024 * 1024:
+              MonitorState.load(path).save()
+              print(f"OCR cache compaction: {before} -> {path.stat().st_size} bytes")
+          PYCODE
+
       - name: Persist repaired lottery state
         if: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.mode == 'run' }}
         working-directory: .monitor-state
@@ -163,6 +178,7 @@ jobs:
 
       - name: Execute monitor
         env:
+          MONITOR_SOURCE_TIMING: "1"
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           GOOGLE_CALENDAR_ID: ${{ secrets.GOOGLE_CALENDAR_ID }}
@@ -171,13 +187,16 @@ jobs:
           MODE="${{ inputs.mode || 'run' }}"
           set +e
           if [ "$MODE" = "baseline" ] && [ "${{ inputs.include_future_releases }}" = "true" ]; then
-            tcg-monitor --state "$MONITOR_STATE_PATH" baseline --include-future-releases
+            timeout --kill-after=30s 95m tcg-monitor --state "$MONITOR_STATE_PATH" baseline --include-future-releases
           else
-            tcg-monitor --state "$MONITOR_STATE_PATH" "$MODE"
+            timeout --kill-after=30s 95m tcg-monitor --state "$MONITOR_STATE_PATH" "$MODE"
           fi
           MONITOR_STATUS=$?
           tcg-monitor --state "$MONITOR_STATE_PATH" summary
           SUMMARY_STATUS=$?
+          if [ "$MONITOR_STATUS" -eq 124 ] || [ "$MONITOR_STATUS" -eq 137 ]; then
+            echo "::error::Collection exceeded its time budget; see per-source timing above."
+          fi
           python scripts/write_monitor_diagnostics.py "$MONITOR_STATE_PATH" \
             "$GITHUB_WORKSPACE/.monitor-state/monitor_diagnostics.json"
           set -e
