@@ -632,3 +632,30 @@ def test_failed_run_does_not_reuse_previous_http_status(tmp_path: Path) -> None:
     assert record["last_http_status"] == 200
     assert record["failure_cause"] == "ConnectTimeout"
     assert record["failure_attempts"] == 3
+
+def test_ocr_cache_budget_evicts_oldest_without_altering_delivery(tmp_path, monkeypatch):
+    monkeypatch.setattr(state_module, "OCR_CACHE_BUDGET_BYTES", 440)
+    state = MonitorState.load(tmp_path / "monitor_state.json")
+    now = datetime(2026, 12, 15, tzinfo=UTC)
+    state.mark_delivered("lottery:started:keep")
+    state.data["calendar_sync"] = {"lottery:keep": {"event_id": "calendar-keep"}}
+    state.data["seen_cases"] = {"keep": {"status": "open"}}
+    for field in ("ocr_cache", "fxembed_ocr_cache"):
+        state.data[field] = {"old": "古" * 75, "new": "新" * 75}
+        state.data[field + "_meta"] = {
+            "old": {"updated_at": (now - timedelta(days=1)).isoformat()},
+            "new": {"updated_at": now.isoformat()},
+        }
+
+    state.save(now)
+    recovered = MonitorState.load(state.path)
+    for field in ("ocr_cache", "fxembed_ocr_cache"):
+        assert recovered.data[field] == {"new": "新" * 75}
+        assert set(recovered.data[field + "_meta"]) == {"new"}
+    for field in ("delivery_journal", "calendar_sync", "seen_cases"):
+        assert recovered.data[field] == state.data[field]
+    assert recovered.delivered("lottery:started:keep")
+
+    first = state.path.read_bytes()
+    recovered.save(now)
+    assert state.path.read_bytes() == first

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import time
 from collections import deque
 from collections.abc import Callable
@@ -813,7 +814,10 @@ def run_pipeline(
         fetch_page,
     )
 
+    log_timings = os.getenv("MONITOR_SOURCE_TIMING") == "1"
     for source in selected_sources:
+        if log_timings:
+            print(f"monitor source={source.id} start", flush=True)
         started = time.perf_counter()
         metrics = SourceMetrics(source.id)
         index_fallbacks: dict[str, IndexDetailFallback] = {}
@@ -1741,6 +1745,12 @@ def run_pipeline(
                         f"monitor_state保存に失敗: {type(exc).__name__}: {str(exc)[:180]}",
                     )
                 )
+        if log_timings:
+            print(
+                f"monitor source={source.id} duration_ms={metrics.duration_ms} "
+                f"ok={completed_page}",
+                flush=True,
+            )
         root_prefetcher.source_done(source)
 
     root_prefetcher.close()
