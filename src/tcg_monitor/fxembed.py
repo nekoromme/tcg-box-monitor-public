@@ -149,14 +149,18 @@ class FxEmbedReader:
     reports: dict[str, dict[str, object]] = field(default_factory=dict)
     post_images: dict[tuple[str, str], list[str]] = field(default_factory=dict)
 
-    def _page(self, url: str, source: SourceConfig,
-              payload_key: str = "results") -> tuple[PageResult, dict[str, Any]]:
+    def _page(
+        self, url: str, source: SourceConfig, payload_key: str = "results",
+        *, retry_provider_errors: bool = True,
+    ) -> tuple[PageResult, dict[str, Any]]:
         """The public provider also returns temporary 404s for existing timelines.
 
-        Retry only this API's transient responses. Challenges, login gates and
-        rate limits retain the shared circuit-breaker policy.
+        Only retry provider-specific errors on the first page or a single post.
+        HttpFetcher already budgets network failures, 408 and transient 5xx.
+        Never restart that budget or repeatedly poll a failed cursor.
         """
-        for attempt in range(max(1, self.request_attempts)):
+        attempts = max(1, self.request_attempts) if retry_provider_errors else 1
+        for attempt in range(attempts):
             try:
                 response = self.page_fetcher.fetch(url, source, {})
                 payload = json.loads(response.html)
@@ -170,12 +174,9 @@ class FxEmbedReader:
                     raise ValueError("FxEmbed results missing or partial error")
                 return response, payload
             except (FetchProblem, ValueError) as exc:
-                retryable = isinstance(exc, ValueError) or (
-                    isinstance(exc, FetchProblem) and not exc.blocked
-                    and (exc.status_code in {404, 500, 502, 503, 504}
-                         or exc.reason.startswith("http_fetch_failed:"))
-                )
-                if not retryable or attempt + 1 >= max(1, self.request_attempts):
+                if attempt + 1 >= attempts or (
+                    isinstance(exc, FetchProblem) and (exc.blocked or exc.status_code != 404)
+                ):
                     raise
         raise AssertionError("unreachable")
 
@@ -246,7 +247,9 @@ class FxEmbedReader:
         duration = 0
         for page in range(max(1, self.max_pages)):
             try:
-                response, payload = self._page(next_url, http_source)
+                response, payload = self._page(
+                    next_url, http_source, retry_provider_errors=page == 0,
+                )
                 duration += response.duration_ms
                 rows = payload.get("results")
                 assert isinstance(rows, list)

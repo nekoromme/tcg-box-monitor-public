@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import re
 import time
 from collections import deque
 from collections.abc import Callable
@@ -34,10 +35,13 @@ from tcg_monitor.models import (
     Config,
     GameSupport,
     LotteryCase,
+    OpportunityKind,
     Release,
     RenderMode,
     SourceConfig,
+    SourceTier,
 )
+from tcg_monitor.non_box_sales import period_has_ended
 from tcg_monitor.ocr import read_image_text
 from tcg_monitor.parsers.aeon_style import parse_aeon_entry, parse_aeon_summary
 from tcg_monitor.parsers.dragonball_official import (
@@ -763,6 +767,11 @@ def run_pipeline(
         )
         and (source_filter is None or source.id in source_filter)
     ]
+    secondary_coverage_patterns = {
+        str(source.parser_options.get("retailer_id") or source.id): re.compile(str(pattern))
+        for source in selected_sources
+        if (pattern := source.parser_options.get("secondary_coverage_url_pattern"))
+    }
     if config.system.get("social_account_fallback", False):
         selected_sources = [
             replace(
@@ -1605,10 +1614,19 @@ def run_pipeline(
                 alerts.extend(parsed_alerts)
                 parsed_total = len(parsed_cases) + len(parsed_releases)
                 metrics.parsed_count += parsed_total
-                metrics.retailer_ids.update(case.retailer_id for case in parsed_cases)
-                metrics.retailer_game_ids.update(
-                    (case.retailer_id, case.game_id) for case in parsed_cases
-                )
+                for case in parsed_cases:
+                    # 案件自体は残すが、全国枠と確認できない二次情報や期限切れで
+                    # 公式サイトの取得失敗を補完扱いにしない。
+                    rule = secondary_coverage_patterns.get(case.retailer_id)
+                    if case.source_tier == SourceTier.SECONDARY and rule and (
+                        case.opportunity_kind != OpportunityKind.LOTTERY
+                        or not rule.fullmatch(case.official_url)
+                        or case.end_at is None
+                        or period_has_ended(case.end_at, config)
+                    ):
+                        continue
+                    metrics.retailer_ids.add(case.retailer_id)
+                    metrics.retailer_game_ids.add((case.retailer_id, case.game_id))
                 metrics.release_game_ids.update(item.game_id for item in parsed_releases)
                 route.update(
                     status="parsed" if parsed_total else "parsed_empty",

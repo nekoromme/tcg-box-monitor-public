@@ -10,7 +10,7 @@ from bs4.element import NavigableString, Tag
 from tcg_monitor.additional_products import additional_tuples
 from tcg_monitor.classifier import classify_product
 from tcg_monitor.config import source_with_runtime_parser_profile
-from tcg_monitor.japanese_datetime import parse_first_datetime, parse_period_start
+from tcg_monitor.japanese_datetime import normalize_text, parse_first_datetime, parse_period_start
 from tcg_monitor.models import Alert, Config, LotteryCase, Release, SourceConfig
 from tcg_monitor.result_date import published_result_date
 from tcg_monitor.retailer_identity import retailer_mention_matches
@@ -18,10 +18,15 @@ from tcg_monitor.store_scope import outside_store_scope
 
 _HEADINGS = {"h2", "h3", "h4", "h5", "h6"}
 _START_LABEL = re.compile(
+    r"(?<!購入)(?<!受取)(?<!引換)(?<!販売)"
     r"(?:予約[・/]?)?(?:抽選販売)?(?:応募|抽選)?(?:受付|受け付け)?期間"
     r"|抽選受付|応募受付|受付開始"
 )
 _RANGE_MARKER = re.compile(r"[~〜～]|から")
+_OTHER_FIELD = re.compile(
+    r"当選発表|結果発表|抽選結果|抽選詳細|(?:購入|受取|引換|販売)期間"
+)
+_DATE_TOKEN = re.compile(r"(?:20\d{2}[年/.])?\d{1,2}[月/.]\d{1,2}日?")
 _CATEGORIES = {
     "pokemon_card": ("強化拡張パック", "ハイクラスパック", "再拡張パック", "拡張パック"),
     "one_piece_card": ("エクストラブースター", "プレミアムブースター", "ブースターパック"),
@@ -354,7 +359,10 @@ def _year_adjusted(value: datetime | date, release_date: date | None) -> datetim
         return value
 
 
-def _starts(text: str, release_date: date | None) -> list[datetime | date]:
+def _application_periods(
+    text: str, release_date: date | None,
+) -> tuple[list[datetime | date], bool]:
+    """Return explicit starts, and whether every period is a readable deadline only."""
     matches = list(_START_LABEL.finditer(text))
     scopes: list[str]
     if matches:
@@ -371,13 +379,25 @@ def _starts(text: str, release_date: date | None) -> list[datetime | date]:
 
     output: list[datetime | date] = []
     base = release_date or datetime.now().date()
+    deadlines = 0
     for scope in scopes:
+        # 33855: the table flattens to "ヤマダデンキ 〜12/16 23:59 受付中",
+        # but the detailed section has "抽選期間 〜12/16 23:59 当選発表 1/28".
+        # Look immediately before the FIRST date, not before the retailer name.
+        # Results/pickup dates cannot replace a missing application date.
+        scope = normalize_text(_OTHER_FIELD.split(scope, maxsplit=1)[0])
+        first_date = _DATE_TOKEN.search(scope)
+        if first_date and scope[:first_date.start()].rstrip().endswith("~"):
+            if (not _DATE_TOKEN.search(scope, first_date.end())
+                    and parse_first_datetime(scope, base).value is not None):
+                deadlines += 1
+            continue
         parsed = parse_period_start(scope, base)
         if parsed.value:
             value = _year_adjusted(parsed.value, release_date)
             if value not in output:
                 output.append(value)
-    return output
+    return output, bool(scopes) and deadlines == len(scopes)
 
 
 def _start_is_intentionally_unpublished(retailer_id: str, block_text: str) -> bool:
@@ -480,7 +500,11 @@ def parse_snkrdunk(
             continue
         if _start_is_intentionally_unpublished(retailer_id, block_text):
             continue
-        starts = _starts(block_text, release_date)
+        starts, deadline_only = _application_periods(block_text, release_date)
+        if deadline_only:
+            # The article supplies no start. Do not invent a calendar event
+            # or report a broken parser; other sources can provide the start.
+            continue
         if not starts:
             compact_block = re.sub(r"\s+", "", block_text)
             if (

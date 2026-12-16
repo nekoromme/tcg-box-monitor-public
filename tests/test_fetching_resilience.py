@@ -1940,7 +1940,9 @@ def test_access_limited_production_sources_declare_healthy_alternatives() -> Non
         by_id["dmm_hobby_lottery"].fallback_source_ids
     )
     assert "snkrdunk_pokemon" in by_id["hobby_search_lottery"].fallback_source_ids
-    assert by_id["edion_online_lottery"].fallback_source_ids == ["yahoo_realtime_edion"]
+    assert by_id["edion_online_lottery"].fallback_source_ids == [
+        "yahoo_realtime_edion", "nyuka_now_fullcomp_livepocket", "secondary_pokeget_news",
+    ]
     assert by_id["hobbylink_japan_lottery"].fallback_source_ids == [
         "yahoo_realtime_hobbylink_japan"
     ]
@@ -2014,3 +2016,94 @@ def test_omitted_year_uses_nearby_year_across_new_year() -> None:
         0,
         tzinfo=ZoneInfo("Asia/Tokyo"),
     )
+
+
+@pytest.mark.parametrize(
+    "item,expected_game,covered",
+    [
+        ("DBFW ブースターパック「REACH THE GOD」[FB12]", "dragon_ball_fusion_world", True),
+        ("ONE PIECEカードゲーム ブースターパック「決戦の刻」[OP-16]", "one_piece_card", False),
+        ("", None, False),
+    ],
+)
+@freeze_time("2026-12-15T06:30:00Z")
+def test_p_bandai_403_requires_its_own_game_from_shared_account(
+    tmp_path: Path, item: str, expected_game: str | None, covered: bool,
+) -> None:
+    # #513: the official X route found FB12 but the two shop IDs did not agree.
+    sources = {s.id: s for s in _legacy_config().sources}
+    primary = sources["premium_bandai_dragonball"]
+    backup = sources["yahoo_realtime_premium_bandai_onepiece"]
+    url = backup.discovery_urls[-1]
+    text = f"【抽選販売】{item}の抽選販売受付開始！" if item else "営業中です。"
+    post = (
+        f'<article><p>{text}</p>'
+        '<a href="https://x.com/p_bandai/status/2131222492962525379">投稿</a></article>'
+    )
+    responses = {u: _response(u, 403, "forbidden") for u in primary.discovery_urls}
+    responses[url] = _response(url, 200, post)
+    state = MonitorState.load(tmp_path / "monitor_state.json")
+    cases, _, alerts = pipeline.run_pipeline(
+        _config(primary, replace(backup, discovery_urls=[url])),
+        http_fetcher=FakeHttpFetcher(responses),  # type: ignore[arg-type]
+        monitor_state=state,
+        browser_fetcher=lambda *_: pytest.fail("do not bypass 403"),
+    )
+    assert [c.game_id for c in cases] == ([expected_game] if expected_game else [])
+    if covered:
+        assert cases[0].canonical_product_key == "FB12"
+    raw = state.data["monitors"][primary.id]
+    assert raw["outcome"] == ("degraded" if covered else "failed")
+    assert raw["consecutive_failures"] == 1
+    assert raw["routes"][primary.discovery_urls[0]]["http_status"] == 403
+    assert raw.get("healthy_fallbacks", []) == ([backup.id] if covered else [])
+    assert bool(alerts) is not covered
+
+
+@pytest.mark.parametrize(
+    "link,deadline,covered",
+    [
+        ("https://edion-cp.com/pokeca082801/", "2026年8月9日(日)23:59", True),
+        ("https://edion-cp.com/poke082801", "2026年8月9日(日)23:59", True),
+        ("https://edion-cp.com/poke082801", "2026年8月7日(金)11:30", False),
+        ("https://edion-cp.com/poke082801", "", False),
+        ("https://www.edion.com/", "2026年8月9日(日)23:59", False),
+        ("https://edion-cp.com/yugioh082801", "2026年8月9日(日)23:59", False),
+    ],
+)
+@freeze_time("2026-08-07T03:00:00Z")
+def test_edion_403_needs_current_national_pokemon_link_not_a_shop_mention(
+    tmp_path: Path, link: str, deadline: str, covered: bool,
+) -> None:
+    sources = {s.id: s for s in _legacy_config().sources}
+    primary = sources["edion_online_lottery"]
+    backup = sources["nyuka_now_fullcomp_livepocket"]
+    main = primary.discovery_urls[0]
+    url = "https://nyuka-now.com/archives/2459"
+    html = f"""
+    <article><h2>抽選・予約応募受付中のストア</h2>
+    <h3>エディオン・トレカキャピタル各店</h3>
+    <table>
+      <tr><th>対象商品</th><td>ポケモンカード ストームエメラルダ</td></tr>
+      <tr><th>開始日</th><td>2026年8月7日(金)10:00</td></tr>
+      <tr><th>終了日</th><td>{deadline}</td></tr>
+      <tr><th>詳細ページ</th><td><a href="{link}">エディオン</a></td></tr>
+    </table></article>
+    """
+    fetcher = FakeHttpFetcher(
+        {main: _response(main, 403, "forbidden"), url: _response(url, 200, html)}
+    )
+    state = MonitorState.load(tmp_path / "monitor_state.json")
+    cases, _, alerts = pipeline.run_pipeline(
+        _config(primary, replace(backup, discovery_urls=[url])),
+        http_fetcher=fetcher,  # type: ignore[arg-type]
+        monitor_state=state,
+        browser_fetcher=lambda *_: pytest.fail("do not bypass 403"),
+    )
+    # Parsing and notification eligibility do not change when coverage is unproven.
+    assert [case.retailer_id for case in cases] == ["edion_online"]
+    raw = state.data["monitors"][primary.id]
+    assert raw["outcome"] == ("degraded" if covered else "failed")
+    assert raw.get("healthy_fallbacks", []) == ([backup.id] if covered else [])
+    assert raw["routes"][main]["http_status"] == 403
+    assert bool(alerts) is not covered

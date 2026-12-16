@@ -3,13 +3,38 @@ name: Repository keepalive
 on:
   schedule:
     - cron: "41 0 * * *"
+    # 主監視（UTC 奇数時04分）と時間をずらして、未起動だけを補完する。
+    - cron: "19 0-22/2 * * *"
   workflow_dispatch:
 
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
+  monitor-guard:
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    concurrency:
+      group: monitor-schedule-guard
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/monitor_schedule_guard.py
+          sparse-checkout-cone-mode: false
+      - name: Recover a missed production run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/monitor_schedule_guard.py
+
   keepalive:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '41 0 * * *'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

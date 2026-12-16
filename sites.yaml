@@ -1249,6 +1249,8 @@ sources:
   poll_minutes: 120
   fallback_source_ids:
   - yahoo_realtime_premium_bandai_onepiece
+  parser_options:
+    retailer_id: premium_bandai
   expected_elements:
   - booster_item_link
   - lottery_label
@@ -3489,12 +3491,15 @@ sources:
   - application_start
   fallback_source_ids:
   - yahoo_realtime_edion
-  notes: 公式トップの抽選告知からedion.com・edion-cp.comの個別ページを追う。取得不能時は公式X経路で継続する。
+  - nyuka_now_fullcomp_livepocket
+  - secondary_pokeget_news
+  notes: 公式トップの取得制限時は公式X、入荷Now、ポケゲトを照合する。二次情報は全国ポケカ応募URLと有効な受付期間を確認できた場合のみ補完扱い。
   parser_kind: retailer_lottery
   parser_options:
     index_url: https://www.edion.com/
     retailer_id: edion_online
     retailer_name: エディオンネットショップ
+    secondary_coverage_url_pattern: 'https://edion-cp\.com/poke(?:ca)?[0-9]{6}/?'
 - id: itoyokado_online_lottery
   name: イトーヨーカドーネット通販 予約・抽選一覧
   source_type: retailer_official
