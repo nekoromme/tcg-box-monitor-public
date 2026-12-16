@@ -5,6 +5,7 @@ from datetime import date
 from pathlib import Path
 from types import SimpleNamespace
 
+import httpx
 import pytest
 from freezegun import freeze_time
 
@@ -44,10 +45,20 @@ def test_temporary_provider_failure_recovers_without_missing_range(failed) -> No
     source = next(s for s in CONFIG.sources if s.id == "secondary_pokeget_news")
     root = timeline_url(source)
     assert root
-    fetcher = SequenceFetcher([failed, (200, '{"code":200,"results":[]}')])
-    reader = FxEmbedReader(PageFetcher(fetcher, lambda *args: ""), {})
-    reader.fetch(root, source)
-    assert fetcher.calls == [root, root]
+    # Exercise both layers: a 502 recovers within HttpFetcher, not FxEmbedReader.
+    calls: list[str] = []
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        calls.append(str(request.url))
+        if len(calls) == 1:
+            return httpx.Response(failed[0], text=failed[1])
+        return httpx.Response(200, json={"code": 200, "results": []})
+
+    with httpx.Client(transport=httpx.MockTransport(handle)) as client:
+        fetcher = HttpFetcher(client=client, minimum_host_interval=0)
+        reader = FxEmbedReader(PageFetcher(fetcher, lambda *args: ""), {})
+        reader.fetch(root, source)
+    assert calls == [root, root]
     assert reader.reports[root]["complete"] is True
 
 
