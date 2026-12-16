@@ -6,12 +6,13 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urlencode
 
+import httpx
 import pytest
 from freezegun import freeze_time
 
 from tcg_monitor.cli import _prepare_cases
 from tcg_monitor.config import load_config
-from tcg_monitor.fetching import PageFetcher
+from tcg_monitor.fetching import FetchProblem, PageFetcher
 from tcg_monitor.fxembed import X_EPOCH_MS, FxEmbedReader, post_markup, timeline_url
 from tcg_monitor.http_client import FetchResult, HttpFetcher
 from tcg_monitor.parsers.local_lottery import parse_yahoo_realtime
@@ -134,6 +135,65 @@ def test_partial_page_is_reported_and_watermark_does_not_advance(
     assert reader.reports[ROOT]["complete"] is False
     assert reader.reports[ROOT]["incomplete_reason"]
     assert marks["pokegetinfomain"] == post(2)["id"]
+    assert fetcher.calls == [ROOT, ROOT + "&cursor=next"]
+
+
+@freeze_time("2026-10-04T12:00:00Z")
+@pytest.mark.parametrize("cursor", [False, True])
+@pytest.mark.parametrize("failure", [500, 503, "timeout", 429])
+def test_http_retry_budget_is_not_multiplied_by_provider_attempts(
+    cursor: bool, failure: int | str,
+) -> None:
+    calls: list[str] = []
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        calls.append(str(request.url))
+        if cursor and str(request.url) == ROOT:
+            return httpx.Response(200, text=page([post(4)], "next"))
+        if failure == "timeout":
+            raise httpx.ReadTimeout("upstream", request=request)
+        return httpx.Response(int(failure), text="upstream unavailable")
+
+    marks = {"pokegetinfomain": str(post(2)["id"])}
+    with httpx.Client(transport=httpx.MockTransport(handle)) as client:
+        http = HttpFetcher(client=client, minimum_host_interval=0, max_retries=2)
+        reader = FxEmbedReader(PageFetcher(http, lambda *args: pytest.fail("browser")), marks)
+        if cursor:
+            partial = reader.fetch(ROOT, SOURCE)
+            assert str(post(4)["id"]) in partial.html
+            assert reader.reports[ROOT]["incomplete_reason"]
+            assert reader.fetch(ROOT, SOURCE) == partial
+        else:
+            with pytest.raises(FetchProblem):
+                reader.fetch(ROOT, SOURCE)
+        assert reader.reports[ROOT]["complete"] is False
+        assert marks["pokegetinfomain"] == post(2)["id"]
+        failed_url = ROOT + "&cursor=next" if cursor else ROOT
+        attempts = 1 if failure == 429 else 3
+        assert calls == ([ROOT] if cursor else []) + [failed_url] * attempts
+
+
+@freeze_time("2026-10-04T12:00:00Z")
+@pytest.mark.parametrize("failure", [(404, "not found"), (200, '{"code":404}'),
+                                     (200, '{"code":200,"results":null}')])
+def test_transient_first_page_provider_errors_still_recover(
+    failure: tuple[int, str],
+) -> None:
+    calls: list[str] = []
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        calls.append(str(request.url))
+        if len(calls) == 1:
+            return httpx.Response(failure[0], text=failure[1])
+        return httpx.Response(200, text=page([post(4)]))
+
+    with httpx.Client(transport=httpx.MockTransport(handle)) as client:
+        http = HttpFetcher(client=client, minimum_host_interval=0)
+        reader = FxEmbedReader(PageFetcher(http, lambda *args: pytest.fail("browser")), {})
+        assert str(post(4)["id"]) in reader.fetch(ROOT, SOURCE).html
+        assert calls == [ROOT, ROOT]
+        assert reader.reports[ROOT]["complete"] is True
+        assert reader.watermarks["pokegetinfomain"] == post(4)["id"]
 
 
 @freeze_time("2026-10-04T12:00:00Z")
