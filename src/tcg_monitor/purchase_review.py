@@ -13,6 +13,7 @@ from tcg_monitor.http_client import HttpFetcher
 from tcg_monitor.identity import release_dedupe_key
 from tcg_monitor.logging_config import log_event
 from tcg_monitor.models import Config, Release, SourceTier
+from tcg_monitor.product_mutes import muted
 from tcg_monitor.release_sources import is_accepted_release
 from tcg_monitor.review_content import CONTENT_VERSION, usable_content
 from tcg_monitor.review_modes import (
@@ -267,6 +268,7 @@ def run_purchase_reviews(
             release.game_id not in config.active_game_ids
             or not release.release_date
             or release.release_id in excluded
+            or muted(release)
             or not is_accepted_release(release)
         ):
             continue

@@ -46,6 +46,7 @@ from tcg_monitor.models import (
 )
 from tcg_monitor.parsers.local_lottery import preserve_first_detection_start
 from tcg_monitor.pipeline import run_pipeline
+from tcg_monitor.product_mutes import muted, muted_product
 from tcg_monitor.purchase_review import run_purchase_reviews
 from tcg_monitor.rakuten_batches import already_grouped, build_rakuten_batches, sync_rakuten_batch
 from tcg_monitor.release_sources import is_accepted_release, is_trusted_retailer_release
@@ -517,6 +518,7 @@ def _preserve_preferred_case_source(state: MonitorState, case: LotteryCase) -> L
 
 
 def _prepare_cases(state: MonitorState, cases: list[LotteryCase]) -> tuple[list[LotteryCase], int]:
+    cases = [case for case in cases if not muted(case)]
     # 開始日不明のX投稿は再取得日を仮の開始日にする。履歴を移す前に初回の日へ
     # 戻して統合しないと、同じ募集の公式とXの間で配信履歴が往復してしまう。
     stable_cases = [_reuse_first_detection_start(state, case) for case in cases]
@@ -612,6 +614,8 @@ def _prepare_releases(state: MonitorState, releases: list[Release]) -> tuple[lis
     prepared: list[Release] = []
     new_count = 0
     for release in releases:
+        if muted(release):
+            continue
         # メーカー公式、または検証済みの販売店発売表だけを採用する。
         # 抽選ページやまとめ記事の日付まで無条件に通さない。
         if not is_accepted_release(release):
@@ -1613,6 +1617,10 @@ def main(argv: list[str] | None = None) -> int:
             if (
                 not isinstance(record, dict)
                 or record.get("retailer_id") not in RESULT_REMINDER_RETAILERS
+                or muted_product(
+                    str(record.get("game_id")), str(record.get("canonical_product_key")),
+                    str(record.get("product_name")),
+                )
             ):
                 continue
             raw_result = record.get("result_at")

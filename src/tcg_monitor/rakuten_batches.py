@@ -15,6 +15,7 @@ from tcg_monitor.google_calendar import CalendarAdapter
 from tcg_monitor.identity import OBSERVED_START_METHODS
 from tcg_monitor.logging_config import log_event
 from tcg_monitor.models import Config, LotteryCase, OpportunityKind, SourceTier
+from tcg_monitor.product_mutes import muted
 from tcg_monitor.state import MonitorState
 
 JST = ZoneInfo("Asia/Tokyo")
@@ -143,6 +144,8 @@ def build_rakuten_batches(
     known.update({case.case_id: case for case in cases})
     grouped: dict[date, list[LotteryCase]] = {}
     for case in known.values():
+        if muted(case):
+            continue
         if case.game_id in config.active_game_ids and rakuten_product_url(case):
             grouped.setdefault(_date(case.start_at), []).append(case)
     last_day = today + timedelta(days=int(config.system.get("max_future_days", 365)))
