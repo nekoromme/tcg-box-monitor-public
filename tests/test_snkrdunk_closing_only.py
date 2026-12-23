@@ -83,3 +83,18 @@ def test_only_application_dates_count_not_purchase_windows(period: str) -> None:
         datetime(2026, 12, 14, 23, tzinfo=ZoneInfo("Asia/Tokyo")),
     ]
     assert [c.start_at for c in cases] == expected
+
+
+@pytest.mark.parametrize("period, year", [
+    ("12/24 11:00〜12/25 23:59", 2026),
+    ("2026年12月24日 11:00〜12月25日 23:59", 2026),
+    ("2025年12月24日 11:00〜12月25日 23:59", 2025),
+])
+def test_restock_after_ninety_days_keeps_correct_year(period: str, year: int) -> None:
+    # 32892: 7月発売のBOXを12月に再販。明記した年も補正しない。
+    article = ARTICLE.replace("2027年1月30日", "2026年7月31日")
+    article += "<p>2026年12月23日 更新</p>" + DETAIL.format(period=period)
+    cases, releases, alerts = parse_snkrdunk(article, URL, SOURCE, CONFIG)
+    assert not alerts and len(cases) == 1
+    assert str(releases[0].release_date) == "2026-07-31"
+    assert cases[0].start_at == datetime(year, 12, 24, 11, tzinfo=ZoneInfo("Asia/Tokyo"))

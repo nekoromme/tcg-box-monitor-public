@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import re
-from datetime import date, datetime, timedelta
+from datetime import date, datetime
 from urllib.parse import urljoin, urlparse
 
 from bs4 import BeautifulSoup
@@ -347,18 +347,6 @@ def _article_updated_date(soup: BeautifulSoup) -> date | None:
     return None
 
 
-def _year_adjusted(value: datetime | date, release_date: date | None) -> datetime | date:
-    value_date = value.date() if isinstance(value, datetime) else value
-    if not release_date or value_date <= release_date + timedelta(days=90):
-        return value
-    # A January release commonly has its application period in December of the
-    # previous year.  Japanese secondary articles often omit that year.
-    try:
-        return value.replace(year=value.year - 1)
-    except ValueError:
-        return value
-
-
 def _application_periods(
     text: str, release_date: date | None,
 ) -> tuple[list[datetime | date], bool]:
@@ -394,7 +382,9 @@ def _application_periods(
             continue
         parsed = parse_period_start(scope, base)
         if parsed.value:
-            value = _year_adjusted(parsed.value, release_date)
+            # parse_period_start が年省略と年越しを既に処理する。発売から
+            # 90日後を一律前年にすると、再販も年明記の募集も1年ずれる。
+            value = parsed.value
             if value not in output:
                 output.append(value)
     return output, bool(scopes) and deadlines == len(scopes)
@@ -465,6 +455,12 @@ def parse_snkrdunk(
             ).with_id()
         )
 
+    # 発売後に更新された再販記事は掲載時期を基準に年を補う。
+    # 発売前の記事では従来どおり、1月発売・前年12月応募にも対応する。
+    updated = _article_updated_date(soup)
+    period_base = release_date
+    if updated and (not release_date or updated > release_date):
+        period_base = updated
     blocks: list[tuple[str, str, list[str]]] = []
     for heading in soup.find_all(list(_HEADINGS)):
         heading_text = heading.get_text(" ", strip=True)
@@ -500,7 +496,7 @@ def parse_snkrdunk(
             continue
         if _start_is_intentionally_unpublished(retailer_id, block_text):
             continue
-        starts, deadline_only = _application_periods(block_text, release_date)
+        starts, deadline_only = _application_periods(block_text, period_base)
         if deadline_only:
             # The article supplies no start. Do not invent a calendar event
             # or report a broken parser; other sources can provide the start.
@@ -515,7 +511,7 @@ def parse_snkrdunk(
                 # Amazon does not expose an invitation opening timestamp.  Use
                 # the article's explicit update date as the first confirmed
                 # availability date and label it as such in user notifications.
-                seen_on = _article_updated_date(soup) or datetime.now().date()
+                seen_on = updated or datetime.now().date()
                 case = LotteryCase(
                     game_id,
                     retailer_id,
