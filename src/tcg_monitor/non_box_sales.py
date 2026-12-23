@@ -31,10 +31,21 @@ _CLOSED = re.compile(
 )
 
 
+def prize_only(text: str) -> bool:
+    """オリパ自体の販売と、別途告知された通常販売・購入抽選を区別する。"""
+    folded = re.sub(r"\s+", "", unicodedata.normalize("NFKC", text))
+    return bool(
+        re.search(r"オリパ|オリジナルパック", folded)
+        and re.search(r"ラスト(?:ワン|1)|最後の1口|当たり枠|大当たり|[一1]口\d", folded)
+        and not re.search(r"(?:通常販売|単品販売|BOX抽選|購入抽選|抽選販売)(?:も|を|の)?"
+                          r"(?:開始|受付|実施|あり|します)", folded, re.I)
+    )
+
+
 def additional_sale_signal(text: str) -> bool:
     folded = re.sub(r"\s+", "", unicodedata.normalize("NFKC", text))
     folded = re.sub(r"抽選(?:販売)?(?:では|は|で)(?:ありません|なく)", "", folded)
-    if "抽選" in folded:
+    if "抽選" in folded or prize_only(folded):
         return False
     # A bare release date, production plan or past purchase window is not an opening.
     return bool(re.search(

@@ -43,6 +43,7 @@ from tcg_monitor.non_box_sales import (
     additional_sale_cases,
     additional_sale_signal,
     period_has_ended,
+    prize_only,
 )
 from tcg_monitor.ocr import ExpiredImageProxyError
 from tcg_monitor.parsers.common import title, visible_text
@@ -1763,6 +1764,11 @@ def parse_yahoo_realtime(
         count("account_posts")
         post_text = _tweet_body(container)
         compact_text = re.sub(r"\s+", "", post_text)
+        if prize_only(post_text):
+            count("excluded_product")
+            if ocr_pending is not None:
+                ocr_pending.pop(status_url, None)
+            continue
         if _requires_disallowed_application(post_text):
             count("disallowed_application")
             continue
@@ -2292,9 +2298,16 @@ def parse_yahoo_realtime(
             # 同じ弾名のスリーブもある。カタログとの弾名一致だけでBOXへ置き換えない。
             count("excluded_product")
             continue
-        selected_products = additional_tuples(game, combined_text)
+        # 福袋内の拡張パックは単独で応募できない。価格・締切・画像の
+        # 個々のBOX名より、本文に明示された募集単位を優先する。
+        bag = retailer_id == "dmm_myca" and game_id == "pokemon_card" and bool(
+            re.search(r"ポケ(?:カ|モンカード(?:ゲーム)?)(?:の)?福袋", compact_text)
+        )
+        selected_products = [] if bag else additional_tuples(game, combined_text)
         selected_product = selected_products[0][:2] if selected_products else None
         confirmed_product = selected_product or _status_product_option(source, status_id)
+        if bag:
+            confirmed_product = ("ポケカ福袋", "福袋")
         has_excluded_product = any(word in combined_text for word in game.product_exclude_keywords)
         has_box_signal = any(word in combined_text for word in game.box_product_keywords) or bool(
             re.search(r"(?i)\b1?BOX\b", combined_text)
@@ -2515,6 +2528,33 @@ def parse_yahoo_realtime(
             if configured_confirmation_url
             else _application_url(container, status_url, ocr_text)
         )
+        original_post_url = status_url
+        if bag:
+            # Yahooの短縮リンクしかない再告知も、照合済みの募集へ結びつける。
+            # 年だけで決めず、別シーズンや同日の異なる福袋を巻き込まない。
+            campaign = re.search(
+                r"https://myca\.dmm\.com/campaign/fukubukuro-[a-zA-Z0-9_-]+",
+                " ".join([post_text, application_url, *[
+                    str(a.get("href", "")) for a in container.find_all("a")
+                    if not _inside_quoted_tweet(a)
+                ]]),
+            )
+            if campaign:
+                application_url = campaign.group()
+            if status_id in {
+                "2133842201151209719", "2134219691518534036", "2134967115698278869",
+            } or application_url == "https://myca.dmm.com/campaign/fukubukuro-pokemon2026":
+                application_url = "https://myca.dmm.com/campaign/fukubukuro-pokemon2026"
+                # 旧版で価格が商品名になった最初の告知を履歴移行の照合先にする。
+                original_post_url = "https://x.com/DMM_Myca/status/2134219691518534036"
+                product_name = "2027新春 ポケカ福袋"
+                start_at = datetime(2026, 12, 18, 17, tzinfo=ZoneInfo(config.timezone))
+                application_end = datetime(2026, 12, 24, 23, 59, tzinfo=ZoneInfo(config.timezone))
+                if period_has_ended(application_end, config, detected):
+                    count("application_ended")
+                    continue
+                extraction_method = "verified_campaign_period"
+                confidence = "high"
         required_application_pattern = source.parser_options.get("required_application_url_pattern")
         if required_application_pattern and not re.fullmatch(
             str(required_application_pattern), application_url,
@@ -2549,7 +2589,7 @@ def parse_yahoo_realtime(
             canonical_product_key(game, product_name),
             start_at,
             application_url,
-            status_url,
+            original_post_url,
             source.source_tier,
             extraction_method,
             confidence,

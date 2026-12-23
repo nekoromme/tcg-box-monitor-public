@@ -1111,7 +1111,8 @@ def _alert_digest_description(alerts: list[Alert], detected_at: datetime) -> str
             [
                 "",
                 f"{index}. {_compact(alert.title, 90)}",
-                f"状況: {_alert_reason_label(alert.reason_code)}",
+                ("状況: 公式検索の取得分は解析済み・X補完のみ一部未確認"
+                 if alert.primary_verified else f"状況: {_alert_reason_label(alert.reason_code)}"),
                 f"内容: {_compact(alert.change_summary, 140)}",
                 f"確認: {_compact(alert.manual_check_url, 180)}",
             ]
@@ -1161,9 +1162,11 @@ def _deliver_alerts(
     for fingerprint, alert in unique.items():
         active.add(fingerprint)
         previous = records.get(fingerprint, {})
+        partial = alert.reason_code == "fxembed_incomplete"
+        # 復旧確定待ちの間に一度正常な巡回が挟まれば、連続失敗ではない。
         consecutive_runs = (
             int(previous.get("consecutive_runs", 0)) + 1
-            if previous.get("status") == "active"
+            if previous.get("status") == "active" and not previous.get("missing_runs")
             else 1
         )
         last_notified = _saved_datetime(previous.get("last_notified_at"), timezone)
@@ -1177,11 +1180,13 @@ def _deliver_alerts(
             and detected_at - last_notified >= reminder
         )
         incident_is_mature = (
-            alert.reason_code not in _TRANSPORT_ALERT_REASONS
+            (alert.reason_code not in _TRANSPORT_ALERT_REASONS
+             and not (partial and alert.primary_verified))
             or consecutive_runs >= _TRANSPORT_NOTIFY_AFTER_CONSECUTIVE_RUNS
         )
         should_notify = incident_is_mature and (
             previous.get("status") != "active" or not last_notified or reminder_due
+            or (partial and previous.get("primary_verified") and not alert.primary_verified)
         )
         if should_notify:
             pending_notifications.append((fingerprint, alert))
@@ -1195,6 +1200,7 @@ def _deliver_alerts(
             "title": alert.title,
             "manual_check_url": alert.manual_check_url,
             "consecutive_runs": consecutive_runs,
+            "primary_verified": alert.primary_verified,
             "missing_runs": 0,
         }
 

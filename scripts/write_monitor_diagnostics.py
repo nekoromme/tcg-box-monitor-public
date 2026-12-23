@@ -18,7 +18,18 @@ def diagnostics(state: dict[str, Any]) -> dict[str, Any]:
         "fetch_method", "lottery_candidates", "release_candidates",
         "last_error", "failure_cause", "failure_attempts",
     )
+    # 主経路が正常でも補完が途切れることがある。本文やカーソルを含めず、
+    # どの回に何ページまで読めたかを後から比較できるようにする。
+    partial = {
+        key: {field: route[field] for field in ("pages", "posts", "incomplete_reason")
+              if field in route}
+        for key, value in state.get("monitors", {}).items() if key in active
+        for route in value.get("routes", {}).values()
+        if isinstance(route, dict) and route.get("provider") == "fxembed"
+        and route.get("incomplete_reason")
+    }
     return {
+        "partial_x_feeds": partial,
         "schema_version": 1,
         "code_sha": os.getenv("GITHUB_SHA", "local"),
         "recorded_at": datetime.now(UTC).isoformat(),
