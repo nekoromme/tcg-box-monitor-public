@@ -319,6 +319,12 @@ class LotteryCase:
                 "https://www.furu1.net" + official_parts.path.rstrip("/")
             )
 
+        # キャンペーン固有の応募先は、告知ごとに変わる投稿IDより安定する。
+        if (self.retailer_id == "dmm_myca" and self.product_category == "福袋"
+                and official_host == "myca.dmm.com"
+                and re.fullmatch(r"/campaign/fukubukuro-[a-zA-Z0-9_-]+", official_parts.path)):
+            durable_retailer_url = self.official_url
+
         source_parts = urlsplit(self.source_url)
         source_segments = [part for part in source_parts.path.split("/") if part]
         has_article_status_id = any(
@@ -421,6 +427,8 @@ class Alert:
     http_status: int | None
     manual_check_url: str
     fingerprint: str = ""
+    # 同じ障害IDのまま、主経路の解析状況によって初回通知を判断する。
+    primary_verified: bool = False
 
     def with_fingerprint(self) -> Alert:
         """Build an incident ID that is stable when user-facing wording changes.

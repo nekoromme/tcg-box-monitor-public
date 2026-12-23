@@ -92,6 +92,14 @@ _PROVISIONAL_PRODUCT_MARKERS = (
 
 def is_provisional_product_name(value: str) -> bool:
     compact = re.sub(r"\s+", "", unicodedata.normalize("NFKC", value))
+    # 括弧の中の価格・日付だけでは商品を特定できない。商品コードや
+    # 「ポケモンカード151」「PREMIUM PACK 2027」はそのまま残す。
+    if re.fullmatch(
+        r"(?:[¥￥]?[0-9,]+円(?:[(]?税込[)]?)?|[¥￥][0-9,]+|"
+        r"(?:(?:20\d{2}[/年.-])?\d{1,2}[/月.-]\d{1,2}日?(?:\([月火水木金土日]\))?"
+        r"(?:\d{1,2}:\d{2})?|\d{1,2}:\d{2})(?:まで)?)", compact,
+    ):
+        return True
     # Known historical store-hashtag misparse, not a physical product.
     if compact in {"モリロコ", "拡張パック「モリロコ」"}:
         return True

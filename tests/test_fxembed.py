@@ -397,3 +397,85 @@ def test_full_application_link_enriches_the_same_post_without_changing_identity(
     # A different post does not qualify as evidence to rewrite this link.
     other = replace(full, source_url="https://x.com/another/status/2106716953377440040")
     assert merge_lotteries([case, other])[0][0].official_url == case.official_url
+
+
+@freeze_time("2026-12-22T07:00:00Z")
+def test_bag_reminders_and_prizes(tmp_path: Path) -> None:
+    source = next(s for s in CONFIG.sources if s.id == "yahoo_realtime_dmm_myca")
+    rows = [
+        ("2134219691518534036", "2027新春ポケカ福袋、抽選受付中です。"
+         "30th CELEBRATION BOXなどが入って【13,000円（税込）】"),
+        ("2134967115698278869", "30名限定のポケカ福袋、ただいま抽選受付中です。"
+         "締切は【12/24(木) 23:59】まで！"),
+        ("2133842201151209719", "2027 新春 ポケカ福袋 抽選販売 30名限定・13,000円（税込）"
+         " 受付：12/18(金)17:00 〜 12/24(木)23:59"),
+    ]
+    state = MonitorState(tmp_path / "state.json")
+    for i, (sid, body) in enumerate(rows):
+        html = post_markup({"id": sid, "author": {"screen_name": "DMM_Myca"},
+                            "text": body + " https://t.co/abc"}, "dmm_myca")
+        cases, _, alerts = parse_yahoo_realtime(
+            html or "", source.discovery_urls[0], source, CONFIG,
+        )
+        assert not alerts and len(cases) == 1, (sid, alerts)
+        case = cases[0]
+        assert case.product_name == "2027新春 ポケカ福袋"
+        assert str(case.end_at).startswith("2026-12-24 23:59")
+        if i == 0:
+            legacy = replace(case, product_name="13,000円（税込）", product_category="BOX",
+                             canonical_product_key="13,000円（税込）",
+                             official_url="https://t.co/abc",
+                             extraction_method="yahoo_realtime_detected_open").with_id()
+            state.data["seen_cases"][legacy.case_id] = asdict(legacy)
+            state.mark_delivered(f"lottery:started:{legacy.case_id}")
+        prepared, added = _prepare_cases(state, cases)
+        assert added == 0 and state.delivered(f"lottery:started:{prepared[0].case_id}")
+
+    store = next(s for s in CONFIG.sources if s.id == "yahoo_realtime_pokedou_morioka")
+    for prize in (True, False):
+        text = ("オリパ情報 一口15,000円 ラストワン " if prize else "")
+        text += "ポケカ 30th CELEBRATION FUTURISTIC BOX 本日の開店より販売開始"
+        html = post_markup({"id": "2135237019844682055", "text": text,
+                            "author": {"screen_name": "Pokedou_Morioka"}}, "pokedou_morioka")
+        cases, _, alerts = parse_yahoo_realtime(html or "", store.discovery_urls[0], store, CONFIG)
+        assert not alerts and bool(cases) != prize
+
+
+@freeze_time("2026-10-04T12:00:00Z")
+def test_partial_feed_needs_verified_primary_to_defer(tmp_path: Path) -> None:
+    source = next(s for s in CONFIG.sources if s.id == "yahoo_realtime_fullcomp_sendai")
+    root = timeline_url(source)
+    assert root
+    config = replace(CONFIG, sources=[source], system={**CONFIG.system, "max_parallel_hosts": 1})
+    row = {**post(4, "本日も営業中"), "author": {"screen_name": "fc_sendaieki"}}
+    for healthy in (True, False):
+        yahoo = post_markup(row, "fc_sendaieki") if healthy else "unreadable"
+        fetcher = Responses({**dict.fromkeys(source.discovery_urls, yahoo),
+                             root: page([row], "next"), root + "&cursor=next": (500, "down")})
+        state = MonitorState(tmp_path / "state.json")
+        _, _, alerts = run_pipeline(config, monitor_state=state, http_fetcher=fetcher)
+        assert [a.primary_verified for a in alerts if a.reason_code == "fxembed_incomplete"] == [
+            healthy,
+        ]
+        assert not state.data["fxembed_watermarks"]
+
+
+def test_partial_diagnostics_exclude_response_and_cursor() -> None:
+    import runpy
+
+    diagnostics = runpy.run_path("scripts/write_monitor_diagnostics.py")["diagnostics"]
+    fields = {"pages": 1, "posts": 15, "incomplete_reason": "http_status_500"}
+    route = {**fields, "provider": "fxembed", "cursor": "private", "html": "ignored"}
+    result = diagnostics({
+        "last_run_summary": {"monitored_source_ids": ["shop"]},
+        "monitors": {"shop": {"outcome": "success", "routes": {"feed": route}}},
+    })
+    assert result["partial_x_feeds"] == {"shop": fields}
+    assert "routes" not in result["monitors"]["shop"]
+
+
+def test_metadata_is_not_a_product_title() -> None:
+    from tcg_monitor.identity import is_provisional_product_name
+
+    assert all(map(is_provisional_product_name, ["13,000円（税込）", "12/24(木) 23:59"]))
+    assert not any(map(is_provisional_product_name, ["151", "OP-17", "PREMIUM PACK 2027"]))

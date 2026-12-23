@@ -410,3 +410,16 @@ def test_alert_summary_change_reuses_active_incident(tmp_path: Path) -> None:
     assert len(spy.messages) == 1
     assert list(state.data["alerts"]) == [first.fingerprint]
     assert state.data["alerts"][first.fingerprint]["status"] == "active"
+
+
+def test_partial_feed_recovery_interrupts_streak_and_escalates(tmp_path: Path) -> None:
+    from dataclasses import replace
+
+    spy = _DiscordSpy()
+    state = _state(tmp_path / "state.json")
+    alert = _alert("partial", "fxembed_incomplete")
+    partial = replace(alert, primary_verified=True)
+    now = datetime(2026, 12, 23, 6, tzinfo=ZoneInfo("Asia/Tokyo"))
+    for i, events in enumerate(([partial], [], [partial], [partial], [partial], [alert])):
+        _deliver_alerts(state, spy, events, now + timedelta(hours=i * 2), 24)
+        assert len(spy.messages) == [0, 0, 0, 1, 1, 2][i]

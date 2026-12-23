@@ -993,7 +993,8 @@ def run_pipeline(
                     if report.get("incomplete_reason"):
                         alerts.append(_alert(
                             source.id, source.name, url, "fxembed_incomplete",
-                            "X補完取得が途中までです: " + str(report["incomplete_reason"]),
+                            f"X補完の{report.get('pages')}ページ・{report.get('posts')}投稿を取得。"
+                            f"続きは未確認（{report['incomplete_reason']}）。次回再取得します。",
                         ))
             except (CircuitOpenError, FetchProblem) as problem:
                 route.update(
@@ -1700,6 +1701,19 @@ def run_pipeline(
         )
         if healthy_primary_yahoo:
             completed_page = True
+            # 途中で止まった補完取得は失敗記録を残す。主経路の全投稿を
+            # 分類できた回だけ一過性の警告を保留し、未読範囲は次回も再取得する。
+            if fx_url and not any(
+                metrics.routes.get(root, {}).get("status") in {
+                    "fetch_failed", "parser_failed", "discovery_failed",
+                } for root in primary_roots
+            ):
+                alerts[:] = [
+                    replace(alert, primary_verified=True)
+                    if alert.source_id == source.id and alert.target_url == fx_url
+                    and alert.reason_code == "fxembed_incomplete" else alert
+                    for alert in alerts
+                ]
             # 任意のX補完経路の障害と、正常に解析済みの公式検索を区別する。
             # 取得失敗の生ログはroutesに残す。必須フォーム・未読画像は免除しない。
             alerts[:] = [
