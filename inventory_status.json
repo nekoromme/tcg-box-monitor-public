@@ -1,8 +1,8 @@
 {
-  "generatedAt": 1798156108486,
+  "generatedAt": 1798156163641,
   "prices": {
     "version": 1,
-    "checkedAt": 1798156107789,
+    "checkedAt": 1798156129973,
     "records": {
       "onepiece-eb-04": {
         "parserVersion": 2,
@@ -3344,7 +3344,7 @@
     ]
   },
   "cadence": {
-    "checkedAt": 1798156108485,
+    "checkedAt": 1798156163640,
     "notificationDelay": {
       "samples": 2,
       "medianMs": 40747,
@@ -3372,7 +3372,7 @@
         "pages": 5,
         "minSeconds": 202,
         "maxSeconds": 384,
-        "nextAt": 1798156113368,
+        "nextAt": 1798156246560,
         "errors": 0
       },
       {
@@ -3604,7 +3604,7 @@
         "pages": 5,
         "minSeconds": 2722,
         "maxSeconds": 3456,
-        "nextAt": 1798156150687,
+        "nextAt": 1798156451002,
         "errors": 3
       },
       {
@@ -3701,7 +3701,7 @@
   "notificationPolicy": {
     "version": 1,
     "reviewedAt": "2026-10-04T12:08:00+09:00",
-    "verifiedAt": 1798156108483,
+    "verifiedAt": 1798156163628,
     "sourceUrl": "https://github.com/nekoromme/tcg-box-monitor-public/blob/main/config/inventory-notification-policy.json",
     "productSettings": {
       "gundam-gd01": {
@@ -37791,9 +37791,9 @@
     "budget": {
       "day": 20812,
       "group": 283,
-      "fallback": 303
+      "fallback": 304
     },
-    "nextFallbackAt": 1798156132332,
+    "nextFallbackAt": 1798156279616,
     "policy": {
       "version": 1,
       "normalMs": 1800000,
@@ -37816,8 +37816,8 @@
   },
   "enabled": true,
   "notificationConfigured": true,
-  "lastTick": 1798156106013,
-  "lastCompletedAt": 1798156107059,
+  "lastTick": 1798156159616,
+  "lastCompletedAt": 1798156162880,
   "load": {
     "activePages": 77,
     "waitingPages": 0,
@@ -37828,8 +37828,8 @@
   "error": "",
   "storage": {
     "format": "monitor-gzip-v1",
-    "uncompressedBytes": 1872310,
-    "compressedBytes": 161676,
+    "uncompressedBytes": 1872129,
+    "compressedBytes": 161723,
     "chunks": 3
   },
   "deliveryHealth": {
@@ -37859,8 +37859,8 @@
       }
     },
     "enabled": true,
-    "lastSync": 1798156107162,
-    "nextSync": 1798163307162,
+    "lastSync": 1798156129556,
+    "nextSync": 1798163329556,
     "error": "",
     "lastFailure": {
       "at": 1791050218649,
@@ -39784,12 +39784,6 @@
     ],
     "log": [
       {
-        "at": 1797641320827,
-        "kind": "catalog",
-        "count": 39,
-        "added": []
-      },
-      {
         "at": 1797647671631,
         "kind": "catalog",
         "count": 39,
@@ -40394,6 +40388,12 @@
       },
       {
         "at": 1798156107162,
+        "kind": "catalog",
+        "count": 43,
+        "added": []
+      },
+      {
+        "at": 1798156129556,
         "kind": "catalog",
         "count": 43,
         "added": []
@@ -49424,9 +49424,9 @@
           "lastEvent": 1793091342097
         }
       },
-      "nextAt": 1798156150687,
-      "failures": 1973,
-      "lastChecked": 1798154350687,
+      "nextAt": 1798157961066,
+      "failures": 1974,
+      "lastChecked": 1798156161066,
       "lastGood": {
         "title": "WILDS UNKNOWN 未知なる彼方へ! ディズニー・ロルカナ・TCG(1BOX・16パック入)[ロルカナ新品]",
         "price": 5280,
@@ -49464,8 +49464,8 @@
           "kind": "error",
           "reason": "商品ページ HTTP 404",
           "at": 1796556442130,
-          "lastAt": 1798154350687,
-          "samples": 880
+          "lastAt": 1798156161066,
+          "samples": 881
         }
       ],
       "lastGoodAt": 1794571947698,
@@ -58459,13 +58459,13 @@
       "episodes": {
         "28c5e09d-cea2-41c9-8c9a-c402fb07374b": {
           "active": false,
-          "negatives": 8543,
+          "negatives": 8544,
           "lastEvent": 1794653237420
         }
       },
-      "nextAt": 1798156113368,
+      "nextAt": 1798156544537,
       "failures": 0,
-      "lastChecked": 1798155729368,
+      "lastChecked": 1798156160537,
       "lastGood": {
         "title": "ポケモンカードゲーム MEGA グミ 30th CELEBRATION 20個入り BOX 食玩 ｜ タカラトミーアーツ TAKARATOMY A.R.T.S",
         "price": 6800,
@@ -58511,7 +58511,7 @@
           "shippingIncluded": false,
           "status": "within_limit",
           "reason": "通知上限14,400円以下",
-          "at": 1798155729368
+          "at": 1798156160537
         }
       },
       "history": [
@@ -58541,15 +58541,15 @@
           "priceDecision": "通知上限14,400円以下",
           "identityDecision": "通常拡張商品の1BOX表記を確認",
           "at": 1796628192002,
-          "lastAt": 1798155729368,
-          "samples": 3747
+          "lastAt": 1798156160537,
+          "samples": 3748
         }
       ],
       "availabilityTiming": {
         "firstObservedAt": 1793320070329,
         "stock": "out_of_stock",
-        "lastAt": 1798155729368,
-        "lastUnavailableAt": 1798155729368,
+        "lastAt": 1798156160537,
+        "lastUnavailableAt": 1798156160537,
         "firstAvailableAt": 1793945536862,
         "lastAvailableAt": 1794676601328,
         "lastSale": {
@@ -58563,7 +58563,7 @@
           "durationUpperMs": 24156583
         }
       },
-      "lastGoodAt": 1798155729368,
+      "lastGoodAt": 1798156160537,
       "monitorStatus": "監視中",
       "monitorActive": true,
       "intervalSeconds": 384,
@@ -65508,35 +65508,6 @@
     }
   ],
   "runs": [
-    {
-      "at": 1798123645074,
-      "checked": 2,
-      "discovered": {
-        "storeId": "bigweb",
-        "mode": "store-listing",
-        "result": {
-          "matched": 0,
-          "registered": 0,
-          "limited": 0,
-          "pages": [
-            {
-              "url": "https://api.bigweb.co.jp/products?game_id=186&is_box=1&in_stock=1",
-              "head": true,
-              "productLinks": 0,
-              "scope": "read",
-              "hasMore": false,
-              "order": "official_json_api"
-            }
-          ],
-          "requests": 1,
-          "status": "ok",
-          "previousAt": 1798120014041
-        },
-        "error": ""
-      },
-      "targets": 135,
-      "errors": 20
-    },
     {
       "at": 1798123677870,
       "checked": 4,
@@ -79905,6 +79876,23 @@
       "at": 1798156106013,
       "checked": 2,
       "discovered": null,
+      "targets": 135,
+      "errors": 20
+    },
+    {
+      "at": 1798156159616,
+      "checked": 2,
+      "discovered": {
+        "ruleId": "58e6fef9-6a37-42ff-9ed2-ed0c877b520f",
+        "storeId": "193",
+        "result": {
+          "at": 1798156159616,
+          "status": "no_hit",
+          "matched": 0,
+          "registered": 0
+        },
+        "error": ""
+      },
       "targets": 135,
       "errors": 20
     }
