@@ -2,12 +2,12 @@
   "partial_x_feeds": {},
   "schema_version": 1,
   "code_sha": "10c4660a81b7d390310961ec4df54c7d24a8f09d",
-  "recorded_at": "2026-12-28T01:16:15.465601+00:00",
+  "recorded_at": "2026-12-28T07:24:26.936952+00:00",
   "armed": true,
   "last_run_summary": {
-    "alerts": 4,
-    "degraded_monitors": 3,
-    "duration_ms": 1344189,
+    "alerts": 5,
+    "degraded_monitors": 4,
+    "duration_ms": 1645025,
     "enabled_game_ids": [
       "dragon_ball_fusion_world",
       "gundam_card",
@@ -16,7 +16,7 @@
       "pokemon_card",
       "yu_gi_oh"
     ],
-    "failed_monitors": 5,
+    "failed_monitors": 7,
     "monitored_source_ids": [
       "clabo_release_calendar",
       "dragonball_official_products",
@@ -94,9 +94,9 @@
     ],
     "new_lotteries": 1,
     "new_releases": 0,
-    "recorded_at": "2026-12-28T01:16:05.079202+00:00",
-    "source_failures": 8,
-    "successful_monitors": 65
+    "recorded_at": "2026-12-28T07:24:14.232083+00:00",
+    "source_failures": 10,
+    "successful_monitors": 62
   },
   "seen_cases": {
     "00095fb3bb820b598898f5dc905458f4efaaae38ea45aeb9262ec9af1051a2f6": {
@@ -969,6 +969,25 @@
       "source_tier": "official_indirect",
       "source_url": "https://x.com/ONEPIECE_tcg/status/2116002166464766362",
       "start_at": "2026-10-30 12:00:00+09:00"
+    },
+    "1043f2e02ac822b2389b5a5dadba54f9fb2b24ddca6338031ca3f8126a215417": {
+      "application_round": "",
+      "canonical_product_key": "30thCELEBRATIONBOX",
+      "case_id": "1043f2e02ac822b2389b5a5dadba54f9fb2b24ddca6338031ca3f8126a215417",
+      "confidence": "low",
+      "end_at": null,
+      "extraction_method": "yahoo_realtime_detected_open",
+      "game_id": "pokemon_card",
+      "official_url": "https://t.co/7wb03rfbn3",
+      "opportunity_kind": "lottery",
+      "product_category": "BOX（投稿記載から推定）",
+      "product_name": "30th CELEBRATION BOX",
+      "result_at": null,
+      "retailer_id": "dmm_myca",
+      "retailer_name": "DMMマイカ",
+      "source_tier": "official_indirect",
+      "source_url": "https://x.com/DMM_Myca/status/2137428339526901998",
+      "start_at": "2026-12-27"
     },
     "109390b83504f095c2ff4a96e5135360e2145bb0d5daf0fd97d79be8cb6d4bed": {
       "application_round": "",
@@ -9995,25 +10014,6 @@
       "source_url": "https://x.com/gamegetnavi/status/2075511092332408863",
       "start_at": "2026-07-10"
     },
-    "d53b220ef7f21f009fa57f37be8fc4c938d743e109fe7f6ee456d8e130416aed": {
-      "application_round": "",
-      "canonical_product_key": "30thCELEBRATIONBOX",
-      "case_id": "d53b220ef7f21f009fa57f37be8fc4c938d743e109fe7f6ee456d8e130416aed",
-      "confidence": "low",
-      "end_at": null,
-      "extraction_method": "yahoo_realtime_detected_open",
-      "game_id": "pokemon_card",
-      "official_url": "https://t.co/7wb03rfbn3",
-      "opportunity_kind": "lottery",
-      "product_category": "BOX（投稿記載から推定）",
-      "product_name": "30th CELEBRATION BOX",
-      "result_at": null,
-      "retailer_id": "dmm_myca",
-      "retailer_name": "DMMマイカ",
-      "source_tier": "official_indirect",
-      "source_url": "https://x.com/DMM_Myca/status/2136658268944834803",
-      "start_at": "2026-12-27"
-    },
     "d5a62d0e5ce85ddbabfb43febd91d97ebf9dfc94212de26ee8ab05555ea1f6ca": {
       "application_round": "",
       "canonical_product_key": "拡張パック「MEGA30thCELEBRATION」",
@@ -12371,6 +12371,10 @@
       "status": "complete",
       "updated_at": "2026-10-30T01:08:31.600355+00:00"
     },
+    "lottery:started:1043f2e02ac822b2389b5a5dadba54f9fb2b24ddca6338031ca3f8126a215417": {
+      "status": "complete",
+      "updated_at": "2026-12-27T07:07:51.075034+00:00"
+    },
     "lottery:started:11409db0dcae095b55479c62dffa1ae821c2e1c67b01b842196c2f98ffd5d7f8": {
       "status": "complete",
       "updated_at": "2026-07-25T10:20:07.914784+00:00"
@@ -13975,10 +13979,6 @@
       "status": "complete",
       "updated_at": "2026-09-30T05:22:35.407271+00:00"
     },
-    "lottery:started:d53b220ef7f21f009fa57f37be8fc4c938d743e109fe7f6ee456d8e130416aed": {
-      "status": "complete",
-      "updated_at": "2026-12-27T07:07:51.075034+00:00"
-    },
     "lottery:started:d5a62d0e5ce85ddbabfb43febd91d97ebf9dfc94212de26ee8ab05555ea1f6ca": {
       "status": "complete",
       "updated_at": "2026-11-02T02:47:37.596306+00:00"
@@ -14808,6 +14808,12 @@
       "payload_hash": "23a4757f44941d4899a878795a548bfe3b34cb1b4affee197b6d77b8f9c506aa",
       "status": "updated",
       "updated_at": "2026-11-05T20:54:32.126311+00:00"
+    },
+    "lottery:1043f2e02ac822b2389b5a5dadba54f9fb2b24ddca6338031ca3f8126a215417": {
+      "event_id": "tcg7e601fd0f9ae800a89aa4ea0ef4071abdb80461b8c7ccf64da199aa16a1e2",
+      "payload_hash": "e6f16acb33e3ef6f378dd180bdbd0342d04398545ecf8146d22ab92882929837",
+      "status": "updated",
+      "updated_at": "2026-12-28T07:24:17.076066+00:00"
     },
     "lottery:11409db0dcae095b55479c62dffa1ae821c2e1c67b01b842196c2f98ffd5d7f8": {
       "event_id": "tcg303ceaed6f47dd9ba055909e2264a9127cb2af82cd426dc4f0ff97149a874",
@@ -17115,12 +17121,6 @@
       "status": "inserted",
       "updated_at": "2026-09-30T05:22:34.917732+00:00"
     },
-    "lottery:d53b220ef7f21f009fa57f37be8fc4c938d743e109fe7f6ee456d8e130416aed": {
-      "event_id": "tcg7e601fd0f9ae800a89aa4ea0ef4071abdb80461b8c7ccf64da199aa16a1e2",
-      "payload_hash": "3af0b3afa40beab87db5eb7c676d670d3191e0403071e50c8970de0189b24109",
-      "status": "inserted",
-      "updated_at": "2026-12-27T07:07:49.576206+00:00"
-    },
     "lottery:d5a62d0e5ce85ddbabfb43febd91d97ebf9dfc94212de26ee8ab05555ea1f6ca": {
       "event_id": "tcg36f1457ceee12326108a41149ecf43cba7e265731a8c69c2da0d12ee6d8c4",
       "payload_hash": "6790b66d6aa9b8080deba16884176d04c86e4f7cf0d1772bad75c1f626324ade",
@@ -17969,9 +17969,9 @@
     },
     "release:ccf03addbfb7acc8570652f21fe0348ffe6bf0f53bbf9a7e0794819fa52ca894": {
       "event_id": "tcgb60d1dfe98a3e9251eee6c44ff6e9cac6a63eded4ade81f7de90ec871aeb6",
-      "payload_hash": "ac89e181f7ae2b181a6c4509247fcfb9c82225d0af8b32505b53ebbd79147b8e",
+      "payload_hash": "b7a167e19d2887f4efe38ac46e49428ae7180b1268b48505ddf77e9577e82da5",
       "status": "updated",
-      "updated_at": "2026-12-23T15:16:50.816359+00:00"
+      "updated_at": "2026-12-28T07:24:19.479909+00:00"
     },
     "release:cef0e90c1252428a53182eaca48a5c778776c6ff12d7eda36fbed914f39b3590": {
       "event_id": "tcgb081f81555278935dcbfafc43170cc337d5d46f788f09cbbdbb776e60cd3d",
@@ -18478,6 +18478,14 @@
         "7d4e9f917e45ea36e6cdadb99d21d1af2117cce58c0d0724251270ad3141fbfc"
       ],
       "migrated_at": "2026-10-10T07:44:06.978372+00:00"
+    },
+    "1043f2e02ac822b2389b5a5dadba54f9fb2b24ddca6338031ca3f8126a215417": {
+      "calendar_identity": "d53b220ef7f21f009fa57f37be8fc4c938d743e109fe7f6ee456d8e130416aed",
+      "legacy_id": "d53b220ef7f21f009fa57f37be8fc4c938d743e109fe7f6ee456d8e130416aed",
+      "legacy_ids": [
+        "d53b220ef7f21f009fa57f37be8fc4c938d743e109fe7f6ee456d8e130416aed"
+      ],
+      "migrated_at": "2026-12-28T07:24:14.182853+00:00"
     },
     "109390b83504f095c2ff4a96e5135360e2145bb0d5daf0fd97d79be8cb6d4bed": {
       "calendar_identity": "d420953260bd3cea9d25f7f81534d8f984a6b4f601de8f5714a7ee0421d3de19",
@@ -19498,7 +19506,7 @@
       "legacy_ids": [
         "afa82940d556d9c4e1186b0024a0229e84afece73c4430c19509c6d170b1e08a"
       ],
-      "migrated_at": "2026-12-28T01:16:04.900747+00:00"
+      "migrated_at": "2026-12-28T07:24:14.084905+00:00"
     },
     "71e9699627cef7e8fd7557e176ebd3e01fa01435f5834ad97cd5266cfa989828": {
       "calendar_identity": "c951e3613659ac4f450011ecc0eb3fa48fd37950426533331b5c0acd3ab0f9f9",
@@ -20040,7 +20048,7 @@
       "legacy_ids": [
         "712222e670bad08807b61e8716da999dc351030f387261832982272ad77edd7b"
       ],
-      "migrated_at": "2026-12-28T01:16:04.877916+00:00"
+      "migrated_at": "2026-12-28T07:24:14.065193+00:00"
     },
     "afd0fa9ee9e358b896454d66fd36981c3645d266efb81713034131b946a43334": {
       "calendar_identity": "afd0fa9ee9e358b896454d66fd36981c3645d266efb81713034131b946a43334",
@@ -20801,8 +20809,8 @@
   "monitors": {
     "clabo_release_calendar": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T00:53:47.400295+00:00",
-      "last_candidate_at": "2026-12-28T00:53:47.400295+00:00",
+      "last_success_at": "2026-12-28T06:56:55.291656+00:00",
+      "last_candidate_at": "2026-12-28T06:56:55.291656+00:00",
       "consecutive_failures": 0,
       "http_status": 200,
       "fetch_method": "http",
@@ -20812,8 +20820,8 @@
     },
     "dragonball_official_products": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T00:53:57.977940+00:00",
-      "last_candidate_at": "2026-12-28T00:53:57.977940+00:00",
+      "last_success_at": "2026-12-28T06:57:04.432264+00:00",
+      "last_candidate_at": "2026-12-28T06:57:04.432264+00:00",
       "consecutive_failures": 0,
       "http_status": 200,
       "fetch_method": "http",
@@ -20823,7 +20831,7 @@
     },
     "dragonball_official_store": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T00:56:53.432388+00:00",
+      "last_success_at": "2026-12-28T06:59:33.498868+00:00",
       "last_candidate_at": "2026-09-27T14:38:02.590089+00:00",
       "consecutive_failures": 0,
       "http_status": 200,
@@ -20836,7 +20844,7 @@
       "outcome": "failed",
       "last_success_at": "2026-11-07T07:10:08.993871+00:00",
       "last_candidate_at": null,
-      "consecutive_failures": 159,
+      "consecutive_failures": 160,
       "http_status": 403,
       "fetch_method": "http",
       "last_error": "http_status_403",
@@ -20858,7 +20866,7 @@
     },
     "furuichi_official_lottery": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:01:46.525382+00:00",
+      "last_success_at": "2026-12-28T07:03:47.361383+00:00",
       "last_candidate_at": "2026-12-06T08:52:38.281512+00:00",
       "consecutive_failures": 0,
       "http_status": 200,
@@ -20876,7 +20884,7 @@
       ],
       "last_success_at": "2026-10-20T22:17:04.127723+00:00",
       "last_candidate_at": "2026-10-01T10:04:15.612381+00:00",
-      "consecutive_failures": 235,
+      "consecutive_failures": 236,
       "http_status": 403,
       "fetch_method": "http",
       "last_error": "http_status_403",
@@ -20898,8 +20906,8 @@
     },
     "gundam_official_products": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T00:55:47.145120+00:00",
-      "last_candidate_at": "2026-12-28T00:55:47.145120+00:00",
+      "last_success_at": "2026-12-28T06:58:32.027829+00:00",
+      "last_candidate_at": "2026-12-28T06:58:32.027829+00:00",
       "consecutive_failures": 0,
       "http_status": 200,
       "fetch_method": "http",
@@ -20909,7 +20917,7 @@
     },
     "hobbylink_japan_lottery": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:02:18.204392+00:00",
+      "last_success_at": "2026-12-28T07:05:15.387749+00:00",
       "last_candidate_at": null,
       "consecutive_failures": 0,
       "http_status": 200,
@@ -20920,7 +20928,7 @@
     },
     "itoyokado_online_lottery": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:02:16.685358+00:00",
+      "last_success_at": "2026-12-28T07:05:14.120520+00:00",
       "last_candidate_at": null,
       "consecutive_failures": 0,
       "http_status": 200,
@@ -20931,7 +20939,7 @@
     },
     "kojima": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T00:59:45.457286+00:00",
+      "last_success_at": "2026-12-28T07:01:36.969561+00:00",
       "last_candidate_at": null,
       "consecutive_failures": 0,
       "http_status": 200,
@@ -20942,8 +20950,8 @@
     },
     "livepocket_hobby_station": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:00:38.447111+00:00",
-      "last_candidate_at": "2026-12-28T01:00:38.447111+00:00",
+      "last_success_at": "2026-12-28T07:02:26.817718+00:00",
+      "last_candidate_at": "2026-12-28T07:02:26.817718+00:00",
       "consecutive_failures": 0,
       "http_status": 200,
       "fetch_method": "http",
@@ -20953,7 +20961,7 @@
     },
     "livepocket_tsutaya_wakuya": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:16:00.079592+00:00",
+      "last_success_at": "2026-12-28T07:24:10.041606+00:00",
       "last_candidate_at": "2026-11-10T04:59:57.195032+00:00",
       "consecutive_failures": 0,
       "http_status": 200,
@@ -20964,8 +20972,8 @@
     },
     "lorcana_official_products": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T00:55:44.115311+00:00",
-      "last_candidate_at": "2026-12-28T00:55:44.115311+00:00",
+      "last_success_at": "2026-12-28T06:58:29.364449+00:00",
+      "last_candidate_at": "2026-12-28T06:58:29.364449+00:00",
       "consecutive_failures": 0,
       "http_status": 200,
       "fetch_method": "http",
@@ -20975,8 +20983,8 @@
     },
     "namco_onepiece_official_shop_miyagi": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:14:10.997449+00:00",
-      "last_candidate_at": "2026-12-28T01:14:10.997449+00:00",
+      "last_success_at": "2026-12-28T07:18:56.281929+00:00",
+      "last_candidate_at": "2026-12-28T07:18:56.281929+00:00",
       "consecutive_failures": 0,
       "http_status": 200,
       "fetch_method": "http",
@@ -20986,8 +20994,8 @@
     },
     "nyuka_now_fullcomp_livepocket": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:00:52.794738+00:00",
-      "last_candidate_at": "2026-12-28T01:00:52.794738+00:00",
+      "last_success_at": "2026-12-28T07:02:40.324730+00:00",
+      "last_candidate_at": "2026-12-28T07:02:40.324730+00:00",
       "consecutive_failures": 0,
       "http_status": 200,
       "fetch_method": "http",
@@ -20997,8 +21005,8 @@
     },
     "onepiece_official_products": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T00:53:50.423054+00:00",
-      "last_candidate_at": "2026-12-28T00:53:50.423054+00:00",
+      "last_success_at": "2026-12-28T06:56:57.966157+00:00",
+      "last_candidate_at": "2026-12-28T06:56:57.966157+00:00",
       "consecutive_failures": 0,
       "http_status": 200,
       "fetch_method": "http",
@@ -21008,8 +21016,8 @@
     },
     "onepiece_official_shop_news": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T00:56:48.652733+00:00",
-      "last_candidate_at": "2026-12-28T00:56:48.652733+00:00",
+      "last_success_at": "2026-12-28T06:59:28.793422+00:00",
+      "last_candidate_at": "2026-12-28T06:59:28.793422+00:00",
       "consecutive_failures": 0,
       "http_status": 200,
       "fetch_method": "http",
@@ -21019,8 +21027,8 @@
     },
     "onepiece_official_topics": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T00:53:54.894547+00:00",
-      "last_candidate_at": "2026-12-28T00:53:54.894547+00:00",
+      "last_success_at": "2026-12-28T06:57:01.726040+00:00",
+      "last_candidate_at": "2026-12-28T06:57:01.726040+00:00",
       "consecutive_failures": 0,
       "http_status": 200,
       "fetch_method": "http",
@@ -21030,7 +21038,7 @@
     },
     "pokemon_official_products": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T00:53:41.154638+00:00",
+      "last_success_at": "2026-12-28T06:56:49.173863+00:00",
       "last_candidate_at": "2026-11-27T09:36:30.888524+00:00",
       "consecutive_failures": 0,
       "http_status": 200,
@@ -21041,7 +21049,7 @@
     },
     "premium_bandai_dragonball": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T00:56:50.556461+00:00",
+      "last_success_at": "2026-12-28T06:59:30.390838+00:00",
       "last_candidate_at": null,
       "consecutive_failures": 0,
       "http_status": 200,
@@ -21052,8 +21060,8 @@
     },
     "premium_bandai_onepiece": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:00:36.910513+00:00",
-      "last_candidate_at": "2026-12-28T01:00:36.910513+00:00",
+      "last_success_at": "2026-12-28T07:02:25.502276+00:00",
+      "last_candidate_at": "2026-12-28T07:02:25.502276+00:00",
       "consecutive_failures": 0,
       "http_status": 200,
       "fetch_method": "http",
@@ -21063,7 +21071,7 @@
     },
     "rakuten_books": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T00:58:57.468227+00:00",
+      "last_success_at": "2026-12-28T07:01:12.883374+00:00",
       "last_candidate_at": "2026-12-09T16:29:36.358860+00:00",
       "consecutive_failures": 0,
       "http_status": 200,
@@ -21073,31 +21081,113 @@
       "failure_attempts": null
     },
     "secondary_onepiece_news": {
-      "outcome": "success",
+      "outcome": "failed",
       "last_success_at": "2026-12-28T01:15:48.049984+00:00",
       "last_candidate_at": "2026-12-23T07:30:39.850335+00:00",
-      "consecutive_failures": 0,
-      "http_status": 200,
-      "fetch_method": "fxembed_public",
-      "last_error": null,
-      "failure_cause": null,
-      "failure_attempts": null
+      "consecutive_failures": 1,
+      "http_status": 404,
+      "fetch_method": "http",
+      "last_error": "http_status_404",
+      "failure_cause": "http_status_404",
+      "failure_attempts": 1,
+      "routes": {
+        "https://api.fxtwitter.com/2/profile/onepiecenyuka/statuses?count=20": {
+          "error": "http_status_404",
+          "failure_attempts": 1,
+          "failure_cause": "http_status_404",
+          "http_status": 404,
+          "parsed_count": 0,
+          "prior_failure_attempts": null,
+          "prior_failure_cause": null,
+          "root": true,
+          "status": "fetch_failed"
+        },
+        "https://search.yahoo.co.jp/realtime/search?p=id%3Aonepiecenyuka%20%E6%8A%BD%E9%81%B8&ei=UTF-8": {
+          "alerts": [],
+          "diagnostics": {
+            "account_posts": 22,
+            "application_ended": 8,
+            "closed_or_result_notice": 3,
+            "not_application_announcement": 7,
+            "retailer_not_configured": 18,
+            "unclassified_lottery": 1
+          },
+          "http_status": 200,
+          "parsed_count": 0,
+          "retailer_ids": [],
+          "root": true,
+          "status": "parsed_empty"
+        },
+        "https://search.yahoo.co.jp/realtime/search?p=id%3Aonepiecenyuka&ei=UTF-8": {
+          "alerts": [],
+          "diagnostics": {
+            "account_posts": 5,
+            "application_ended": 2,
+            "closed_or_result_notice": 2,
+            "retailer_not_configured": 35
+          },
+          "http_status": 200,
+          "parsed_count": 0,
+          "retailer_ids": [],
+          "root": true,
+          "status": "parsed_empty"
+        }
+      }
     },
     "secondary_pokeget_news": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:15:35.726829+00:00",
+      "last_success_at": "2026-12-28T07:23:18.661387+00:00",
       "last_candidate_at": "2026-12-25T07:56:48.884939+00:00",
       "consecutive_failures": 0,
-      "http_status": 200,
-      "fetch_method": "fxembed_public",
-      "last_error": null,
-      "failure_cause": null,
-      "failure_attempts": null
+      "http_status": 404,
+      "fetch_method": "http",
+      "last_error": "http_status_404",
+      "failure_cause": "http_status_404",
+      "failure_attempts": 1,
+      "routes": {
+        "https://api.fxtwitter.com/2/profile/pokegetinfomain/statuses?count=20": {
+          "error": "http_status_404",
+          "failure_attempts": 1,
+          "failure_cause": "http_status_404",
+          "http_status": 404,
+          "parsed_count": 0,
+          "prior_failure_attempts": null,
+          "prior_failure_cause": null,
+          "root": true,
+          "status": "fetch_failed"
+        },
+        "https://search.yahoo.co.jp/realtime/search?p=id%3APokeGetInfoMain%20%E6%8A%BD%E9%81%B8&ei=UTF-8": {
+          "alerts": [],
+          "diagnostics": {
+            "account_posts": 7,
+            "application_ended": 7,
+            "retailer_not_configured": 33
+          },
+          "http_status": 200,
+          "parsed_count": 0,
+          "retailer_ids": [],
+          "root": true,
+          "status": "parsed_empty"
+        },
+        "https://search.yahoo.co.jp/realtime/search?p=id%3APokeGetInfoMain&ei=UTF-8": {
+          "alerts": [],
+          "diagnostics": {
+            "account_posts": 3,
+            "application_ended": 3,
+            "retailer_not_configured": 37
+          },
+          "http_status": 200,
+          "parsed_count": 0,
+          "retailer_ids": [],
+          "root": true,
+          "status": "parsed_empty"
+        }
+      }
     },
     "snkrdunk_onepiece": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:00:33.646720+00:00",
-      "last_candidate_at": "2026-12-28T01:00:33.646720+00:00",
+      "last_success_at": "2026-12-28T07:02:22.589467+00:00",
+      "last_candidate_at": "2026-12-28T07:02:22.589467+00:00",
       "consecutive_failures": 0,
       "http_status": 200,
       "fetch_method": "http",
@@ -21107,8 +21197,8 @@
     },
     "snkrdunk_pokemon": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:00:11.343045+00:00",
-      "last_candidate_at": "2026-12-28T01:00:11.343045+00:00",
+      "last_success_at": "2026-12-28T07:02:01.143830+00:00",
+      "last_candidate_at": "2026-12-28T07:02:01.143830+00:00",
       "consecutive_failures": 0,
       "http_status": 200,
       "fetch_method": "http",
@@ -21118,7 +21208,7 @@
     },
     "tokyo_otaku_mode_lottery": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:06:23.937016+00:00",
+      "last_success_at": "2026-12-28T07:09:41.369911+00:00",
       "last_candidate_at": "2026-11-09T19:53:28.784975+00:00",
       "consecutive_failures": 0,
       "http_status": 200,
@@ -21129,20 +21219,20 @@
     },
     "yahoo_realtime_batoloco_morioka": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:14:45.329587+00:00",
+      "last_success_at": "2026-12-28T07:19:55.291513+00:00",
       "last_candidate_at": "2026-12-21T00:40:07.319959+00:00",
       "consecutive_failures": 0,
-      "http_status": 404,
+      "http_status": 500,
       "fetch_method": "http",
-      "last_error": "http_status_404",
-      "failure_cause": "http_status_404",
-      "failure_attempts": 1,
+      "last_error": "http_status_500",
+      "failure_cause": "http_status_500",
+      "failure_attempts": 3,
       "routes": {
         "https://api.fxtwitter.com/2/profile/batoloco_mrok/statuses?count=20": {
-          "error": "http_status_404",
-          "failure_attempts": 1,
-          "failure_cause": "http_status_404",
-          "http_status": 404,
+          "error": "http_status_500",
+          "failure_attempts": 3,
+          "failure_cause": "http_status_500",
+          "http_status": 500,
           "parsed_count": 0,
           "prior_failure_attempts": null,
           "prior_failure_cause": null,
@@ -21189,10 +21279,11 @@
           "alerts": [],
           "diagnostics": {
             "account_posts": 40,
-            "image_only_candidate": 13,
+            "image_only_candidate": 19,
             "image_only_ocr_cache_hit": 12,
-            "not_application_announcement": 39,
-            "tournament_or_result": 1
+            "image_only_ocr_read": 5,
+            "not_application_announcement": 38,
+            "tournament_or_result": 2
           },
           "http_status": 200,
           "parsed_count": 0,
@@ -21204,7 +21295,7 @@
     },
     "yahoo_realtime_batoloco_sendai": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:15:08.745872+00:00",
+      "last_success_at": "2026-12-28T07:22:29.625687+00:00",
       "last_candidate_at": "2026-11-27T10:24:25.445970+00:00",
       "consecutive_failures": 0,
       "http_status": 404,
@@ -21241,11 +21332,12 @@
           "alerts": [],
           "diagnostics": {
             "account_posts": 40,
-            "excluded_product": 2,
-            "image_only_candidate": 38,
-            "image_only_ocr_cache_hit": 35,
-            "not_application_announcement": 35,
-            "tournament_or_result": 3
+            "excluded_product": 6,
+            "image_only_candidate": 34,
+            "image_only_ocr_cache_hit": 8,
+            "image_only_ocr_read": 24,
+            "not_application_announcement": 32,
+            "tournament_or_result": 2
           },
           "http_status": 200,
           "parsed_count": 0,
@@ -21257,20 +21349,20 @@
     },
     "yahoo_realtime_dmm_myca": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:04:58.405912+00:00",
-      "last_candidate_at": "2026-12-28T01:04:58.405912+00:00",
+      "last_success_at": "2026-12-28T07:08:34.741876+00:00",
+      "last_candidate_at": "2026-12-28T07:08:34.741876+00:00",
       "consecutive_failures": 0,
-      "http_status": 500,
+      "http_status": 404,
       "fetch_method": "http",
-      "last_error": "http_status_500",
-      "failure_cause": "http_status_500",
-      "failure_attempts": 3,
+      "last_error": "http_status_404",
+      "failure_cause": "http_status_404",
+      "failure_attempts": 1,
       "routes": {
         "https://api.fxtwitter.com/2/profile/dmm_myca/statuses?count=20": {
-          "error": "http_status_500",
-          "failure_attempts": 3,
-          "failure_cause": "http_status_500",
-          "http_status": 500,
+          "error": "http_status_404",
+          "failure_attempts": 1,
+          "failure_cause": "http_status_404",
+          "http_status": 404,
           "parsed_count": 0,
           "prior_failure_attempts": null,
           "prior_failure_cause": null,
@@ -21304,16 +21396,16 @@
         "https://search.yahoo.co.jp/realtime/search?p=id%3ADMM_Myca%20%E6%8A%BD%E9%81%B8&ei=UTF-8": {
           "alerts": [],
           "diagnostics": {
-            "accepted_post": 4,
+            "accepted_post": 5,
             "account_posts": 40,
-            "application_ended": 7,
+            "application_ended": 6,
             "closed_or_result_notice": 4,
             "not_application_announcement": 2,
             "old_post": 9,
             "unclassified_lottery": 14
           },
           "http_status": 200,
-          "parsed_count": 4,
+          "parsed_count": 5,
           "retailer_ids": [
             "dmm_myca"
           ],
@@ -21323,15 +21415,16 @@
         "https://search.yahoo.co.jp/realtime/search?p=id%3ADMM_Myca&ei=UTF-8": {
           "alerts": [],
           "diagnostics": {
-            "accepted_post": 3,
+            "accepted_post": 2,
             "account_posts": 40,
             "closed_or_result_notice": 1,
-            "image_only_candidate": 2,
+            "image_only_candidate": 5,
             "image_only_ocr_cache_hit": 2,
-            "not_application_announcement": 36
+            "image_only_ocr_read": 3,
+            "not_application_announcement": 37
           },
           "http_status": 200,
-          "parsed_count": 3,
+          "parsed_count": 2,
           "retailer_ids": [
             "dmm_myca"
           ],
@@ -21344,7 +21437,7 @@
       "outcome": "failed",
       "last_success_at": "2026-12-27T19:47:00.172974+00:00",
       "last_candidate_at": "2026-12-08T14:27:11.947613+00:00",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "http_status": 404,
       "fetch_method": "http",
       "last_error": "http_status_404",
@@ -21396,7 +21489,7 @@
     },
     "yahoo_realtime_donki_official": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T00:57:42.307628+00:00",
+      "last_success_at": "2026-12-28T07:00:21.214373+00:00",
       "last_candidate_at": "2026-11-15T10:44:52.632154+00:00",
       "consecutive_failures": 0,
       "http_status": 404,
@@ -21430,9 +21523,9 @@
           "diagnostics": {
             "account_posts": 40,
             "disallowed_application": 7,
-            "image_only_candidate": 4,
-            "image_only_ocr_cache_hit": 3,
-            "image_only_ocr_read": 1,
+            "image_only_candidate": 8,
+            "image_only_ocr_cache_hit": 4,
+            "image_only_ocr_read": 4,
             "not_application_announcement": 33
           },
           "http_status": 200,
@@ -21445,7 +21538,7 @@
     },
     "yahoo_realtime_dragonball_official_store": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T00:57:11.111483+00:00",
+      "last_success_at": "2026-12-28T06:59:47.711834+00:00",
       "last_candidate_at": null,
       "consecutive_failures": 0,
       "http_status": 404,
@@ -21494,7 +21587,7 @@
     },
     "yahoo_realtime_dragonstar_online": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:03:48.804918+00:00",
+      "last_success_at": "2026-12-28T07:07:41.562975+00:00",
       "last_candidate_at": "2026-12-25T07:46:02.018726+00:00",
       "consecutive_failures": 0,
       "http_status": 404,
@@ -21539,8 +21632,8 @@
             "closed_or_result_notice": 2,
             "disallowed_application": 1,
             "image_only_application_announcement": 2,
-            "image_only_candidate": 9,
-            "image_only_ocr_cache_hit": 8,
+            "image_only_candidate": 10,
+            "image_only_ocr_cache_hit": 9,
             "image_only_ocr_read": 1,
             "not_application_announcement": 35
           },
@@ -21554,20 +21647,20 @@
     },
     "yahoo_realtime_edion": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:05:46.652540+00:00",
+      "last_success_at": "2026-12-28T07:08:58.298273+00:00",
       "last_candidate_at": "2026-12-09T16:40:47.607849+00:00",
       "consecutive_failures": 0,
-      "http_status": 500,
+      "http_status": 404,
       "fetch_method": "http",
-      "last_error": "http_status_500",
-      "failure_cause": "http_status_500",
-      "failure_attempts": 3,
+      "last_error": "http_status_404",
+      "failure_cause": "http_status_404",
+      "failure_attempts": 1,
       "routes": {
         "https://api.fxtwitter.com/2/profile/trecapi_namba/statuses?count=20": {
-          "error": "http_status_500",
-          "failure_attempts": 3,
-          "failure_cause": "http_status_500",
-          "http_status": 500,
+          "error": "http_status_404",
+          "failure_attempts": 1,
+          "failure_cause": "http_status_404",
+          "http_status": 404,
           "parsed_count": 0,
           "prior_failure_attempts": null,
           "prior_failure_cause": null,
@@ -21590,8 +21683,8 @@
           "alerts": [],
           "diagnostics": {
             "account_posts": 40,
-            "image_only_candidate": 3,
-            "image_only_ocr_cache_hit": 2,
+            "image_only_candidate": 4,
+            "image_only_ocr_cache_hit": 3,
             "image_only_ocr_read": 1,
             "not_application_announcement": 40
           },
@@ -21607,7 +21700,7 @@
       "outcome": "failed",
       "last_success_at": "2026-12-27T00:46:08.874741+00:00",
       "last_candidate_at": null,
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "http_status": 404,
       "fetch_method": "http",
       "last_error": "http_status_404",
@@ -21643,10 +21736,11 @@
           "alerts": [],
           "diagnostics": {
             "account_posts": 40,
-            "disallowed_application": 8,
-            "image_only_candidate": 2,
-            "image_only_ocr_read": 2,
-            "not_application_announcement": 32
+            "disallowed_application": 7,
+            "image_only_candidate": 5,
+            "image_only_ocr_cache_hit": 2,
+            "image_only_ocr_read": 3,
+            "not_application_announcement": 33
           },
           "http_status": 200,
           "parsed_count": 0,
@@ -21658,31 +21752,42 @@
     },
     "yahoo_realtime_fullcomp_sendai": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:12:41.738845+00:00",
+      "last_success_at": "2026-12-28T07:16:17.720782+00:00",
       "last_candidate_at": "2026-12-20T09:43:28.697270+00:00",
       "consecutive_failures": 0,
-      "http_status": 404,
+      "http_status": 200,
+      "fetch_method": "fxembed_public",
+      "last_error": null,
+      "failure_cause": null,
+      "failure_attempts": null
+    },
+    "yahoo_realtime_furuichi": {
+      "outcome": "success",
+      "last_success_at": "2026-12-28T07:04:27.399994+00:00",
+      "last_candidate_at": "2026-11-29T22:18:16.855808+00:00",
+      "consecutive_failures": 0,
+      "http_status": 500,
       "fetch_method": "http",
-      "last_error": "http_status_404",
-      "failure_cause": "http_status_404",
-      "failure_attempts": 1,
+      "last_error": "http_status_500",
+      "failure_cause": "http_status_500",
+      "failure_attempts": 3,
       "routes": {
-        "https://api.fxtwitter.com/2/profile/fc_sendaieki/statuses?count=20": {
-          "error": "http_status_404",
-          "failure_attempts": 1,
-          "failure_cause": "http_status_404",
-          "http_status": 404,
+        "https://api.fxtwitter.com/2/profile/furu1tenpo/statuses?count=20": {
+          "error": "http_status_500",
+          "failure_attempts": 3,
+          "failure_cause": "http_status_500",
+          "http_status": 500,
           "parsed_count": 0,
           "prior_failure_attempts": null,
           "prior_failure_cause": null,
           "root": true,
           "status": "fetch_failed"
         },
-        "https://search.yahoo.co.jp/realtime/search?p=id%3Afc_sendaieki%20%E6%8A%BD%E9%81%B8&ei=UTF-8": {
+        "https://search.yahoo.co.jp/realtime/search?p=id%3Afuru1tenpo%20%E6%8A%BD%E9%81%B8&ei=UTF-8": {
           "alerts": [],
           "diagnostics": {
-            "account_posts": 1,
-            "application_ended": 1
+            "account_posts": 2,
+            "not_application_announcement": 2
           },
           "http_status": 200,
           "parsed_count": 0,
@@ -21690,13 +21795,13 @@
           "root": true,
           "status": "parsed_empty"
         },
-        "https://search.yahoo.co.jp/realtime/search?p=id%3Afc_sendaieki&ei=UTF-8": {
+        "https://search.yahoo.co.jp/realtime/search?p=id%3Afuru1tenpo&ei=UTF-8": {
           "alerts": [],
           "diagnostics": {
             "account_posts": 40,
-            "excluded_product": 1,
-            "image_only_candidate": 29,
-            "image_only_ocr_cache_hit": 29,
+            "disallowed_application": 1,
+            "image_only_candidate": 3,
+            "image_only_ocr_cache_hit": 3,
             "not_application_announcement": 39
           },
           "http_status": 200,
@@ -21707,10 +21812,10 @@
         }
       }
     },
-    "yahoo_realtime_furuichi": {
+    "yahoo_realtime_geo_official": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:01:55.677021+00:00",
-      "last_candidate_at": "2026-11-29T22:18:16.855808+00:00",
+      "last_success_at": "2026-12-28T07:00:34.952827+00:00",
+      "last_candidate_at": "2026-12-28T07:00:34.952827+00:00",
       "consecutive_failures": 0,
       "http_status": 200,
       "fetch_method": "fxembed_public",
@@ -21718,10 +21823,10 @@
       "failure_cause": null,
       "failure_attempts": null
     },
-    "yahoo_realtime_geo_official": {
+    "yahoo_realtime_great_yorozuya_morioka": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T00:58:11.881766+00:00",
-      "last_candidate_at": "2026-12-28T00:58:11.881766+00:00",
+      "last_success_at": "2026-12-28T07:14:18.545176+00:00",
+      "last_candidate_at": "2026-11-23T09:14:12.501487+00:00",
       "consecutive_failures": 0,
       "http_status": 404,
       "fetch_method": "http",
@@ -21729,73 +21834,11 @@
       "failure_cause": "http_status_404",
       "failure_attempts": 1,
       "routes": {
-        "https://api.fxtwitter.com/2/profile/geo_official/statuses?count=20": {
+        "https://api.fxtwitter.com/2/profile/gtakamatsu_card/statuses?count=20": {
           "error": "http_status_404",
           "failure_attempts": 1,
           "failure_cause": "http_status_404",
           "http_status": 404,
-          "parsed_count": 0,
-          "prior_failure_attempts": null,
-          "prior_failure_cause": null,
-          "root": true,
-          "status": "fetch_failed"
-        },
-        "https://search.yahoo.co.jp/realtime/search/tweet/2072968946731594147?detail=1&ifr=tl_twdtl&rkf=1": {
-          "alerts": [],
-          "diagnostics": {},
-          "http_status": 200,
-          "parsed_count": 0,
-          "retailer_ids": [],
-          "root": true,
-          "status": "parsed_empty"
-        },
-        "https://search.yahoo.co.jp/realtime/search?p=id%3AGEO_official%20%E6%8A%BD%E9%81%B8&ei=UTF-8": {
-          "alerts": [],
-          "diagnostics": {
-            "accepted_post": 1,
-            "account_posts": 10,
-            "disallowed_application": 7,
-            "not_application_announcement": 2
-          },
-          "http_status": 200,
-          "parsed_count": 1,
-          "retailer_ids": [
-            "geo"
-          ],
-          "root": true,
-          "status": "parsed"
-        },
-        "https://search.yahoo.co.jp/realtime/search?p=id%3AGEO_official&ei=UTF-8": {
-          "alerts": [],
-          "diagnostics": {
-            "account_posts": 40,
-            "disallowed_application": 3,
-            "not_application_announcement": 37
-          },
-          "http_status": 200,
-          "parsed_count": 0,
-          "retailer_ids": [],
-          "root": true,
-          "status": "parsed_empty"
-        }
-      }
-    },
-    "yahoo_realtime_great_yorozuya_morioka": {
-      "outcome": "success",
-      "last_success_at": "2026-12-28T01:11:03.135201+00:00",
-      "last_candidate_at": "2026-11-23T09:14:12.501487+00:00",
-      "consecutive_failures": 0,
-      "http_status": 500,
-      "fetch_method": "http",
-      "last_error": "http_status_500",
-      "failure_cause": "http_status_500",
-      "failure_attempts": 3,
-      "routes": {
-        "https://api.fxtwitter.com/2/profile/gtakamatsu_card/statuses?count=20": {
-          "error": "http_status_500",
-          "failure_attempts": 3,
-          "failure_cause": "http_status_500",
-          "http_status": 500,
           "parsed_count": 0,
           "prior_failure_attempts": null,
           "prior_failure_cause": null,
@@ -21829,65 +21872,38 @@
       }
     },
     "yahoo_realtime_hmv": {
-      "outcome": "success",
-      "last_success_at": "2026-12-28T01:02:13.624079+00:00",
+      "outcome": "degraded",
+      "coverage_status": "covered_by_fallback",
+      "healthy_fallbacks": [
+        "snkrdunk_pokemon",
+        "snkrdunk_onepiece"
+      ],
+      "last_success_at": "2026-12-28T07:05:11.550284+00:00",
       "last_candidate_at": null,
       "consecutive_failures": 0,
-      "http_status": 200,
-      "fetch_method": "fxembed_public",
-      "last_error": null,
-      "failure_cause": null,
-      "failure_attempts": null
-    },
-    "yahoo_realtime_hobby_station_official": {
-      "outcome": "success",
-      "last_success_at": "2026-12-28T01:15:58.543303+00:00",
-      "last_candidate_at": "2026-12-25T07:57:34.075542+00:00",
-      "consecutive_failures": 0,
-      "http_status": 200,
-      "fetch_method": "fxembed_public",
-      "last_error": null,
-      "failure_cause": null,
-      "failure_attempts": null
-    },
-    "yahoo_realtime_hobbylink_japan": {
-      "outcome": "success",
-      "last_success_at": "2026-12-28T01:02:24.548420+00:00",
-      "last_candidate_at": null,
-      "consecutive_failures": 0,
-      "http_status": 200,
-      "fetch_method": "fxembed_public",
-      "last_error": null,
-      "failure_cause": null,
-      "failure_attempts": null
-    },
-    "yahoo_realtime_kids_republic_official": {
-      "outcome": "success",
-      "last_success_at": "2026-12-28T00:59:39.832046+00:00",
-      "last_candidate_at": null,
-      "consecutive_failures": 0,
-      "http_status": 404,
+      "http_status": 500,
       "fetch_method": "http",
-      "last_error": "http_status_404",
-      "failure_cause": "http_status_404",
-      "failure_attempts": 1,
+      "last_error": "http_status_500",
+      "failure_cause": "http_status_500",
+      "failure_attempts": 3,
       "routes": {
-        "https://api.fxtwitter.com/2/profile/kidsrepublicjp/statuses?count=20": {
-          "error": "http_status_404",
-          "failure_attempts": 1,
-          "failure_cause": "http_status_404",
-          "http_status": 404,
+        "https://api.fxtwitter.com/2/profile/hmv_japan/statuses?count=20": {
+          "error": "http_status_500",
+          "failure_attempts": 3,
+          "failure_cause": "http_status_500",
+          "http_status": 500,
           "parsed_count": 0,
           "prior_failure_attempts": null,
           "prior_failure_cause": null,
           "root": true,
           "status": "fetch_failed"
         },
-        "https://search.yahoo.co.jp/realtime/search?p=id%3Akidsrepublicjp%20%E6%8A%BD%E9%81%B8&ei=UTF-8": {
+        "https://search.yahoo.co.jp/realtime/search?p=id%3AHMV_Japan%20%E6%8A%BD%E9%81%B8&ei=UTF-8": {
           "alerts": [],
           "diagnostics": {
-            "account_posts": 2,
-            "not_application_announcement": 2
+            "account_posts": 40,
+            "disallowed_application": 22,
+            "not_application_announcement": 18
           },
           "http_status": 200,
           "parsed_count": 0,
@@ -21895,14 +21911,15 @@
           "root": true,
           "status": "parsed_empty"
         },
-        "https://search.yahoo.co.jp/realtime/search?p=id%3Akidsrepublicjp&ei=UTF-8": {
+        "https://search.yahoo.co.jp/realtime/search?p=id%3AHMV_Japan&ei=UTF-8": {
           "alerts": [],
           "diagnostics": {
             "account_posts": 40,
-            "disallowed_application": 1,
-            "image_only_candidate": 2,
+            "disallowed_application": 5,
+            "image_only_candidate": 5,
             "image_only_ocr_cache_hit": 2,
-            "not_application_announcement": 39
+            "image_only_ocr_read": 3,
+            "not_application_announcement": 35
           },
           "http_status": 200,
           "parsed_count": 0,
@@ -21912,9 +21929,84 @@
         }
       }
     },
+    "yahoo_realtime_hobby_station_official": {
+      "outcome": "success",
+      "last_success_at": "2026-12-28T07:24:08.758306+00:00",
+      "last_candidate_at": "2026-12-25T07:57:34.075542+00:00",
+      "consecutive_failures": 0,
+      "http_status": 200,
+      "fetch_method": "fxembed_public",
+      "last_error": null,
+      "failure_cause": null,
+      "failure_attempts": null
+    },
+    "yahoo_realtime_hobbylink_japan": {
+      "outcome": "failed",
+      "last_success_at": "2026-12-28T01:02:24.548420+00:00",
+      "last_candidate_at": null,
+      "consecutive_failures": 1,
+      "http_status": 500,
+      "fetch_method": "http",
+      "last_error": "http_status_500",
+      "failure_cause": "http_status_500",
+      "failure_attempts": 3,
+      "routes": {
+        "https://api.fxtwitter.com/2/profile/hobbylink_jp/statuses?count=20": {
+          "error": "http_status_500",
+          "failure_attempts": 3,
+          "failure_cause": "http_status_500",
+          "http_status": 500,
+          "parsed_count": 0,
+          "prior_failure_attempts": null,
+          "prior_failure_cause": null,
+          "root": true,
+          "status": "fetch_failed"
+        },
+        "https://search.yahoo.co.jp/realtime/search?p=id%3Ahobbylink_jp%20%E6%8A%BD%E9%81%B8&ei=UTF-8": {
+          "alerts": [],
+          "diagnostics": {
+            "account_posts": 1,
+            "unclassified_lottery": 1
+          },
+          "http_status": 200,
+          "parsed_count": 0,
+          "retailer_ids": [],
+          "root": true,
+          "status": "parsed_empty"
+        },
+        "https://search.yahoo.co.jp/realtime/search?p=id%3Ahobbylink_jp&ei=UTF-8": {
+          "alerts": [],
+          "diagnostics": {
+            "account_posts": 40,
+            "disallowed_application": 3,
+            "image_only_candidate": 2,
+            "image_only_ocr_cache_hit": 1,
+            "image_only_ocr_read": 1,
+            "not_application_announcement": 36,
+            "unclassified_lottery": 1
+          },
+          "http_status": 200,
+          "parsed_count": 0,
+          "retailer_ids": [],
+          "root": true,
+          "status": "parsed_empty"
+        }
+      }
+    },
+    "yahoo_realtime_kids_republic_official": {
+      "outcome": "success",
+      "last_success_at": "2026-12-28T07:01:31.960341+00:00",
+      "last_candidate_at": null,
+      "consecutive_failures": 0,
+      "http_status": 200,
+      "fetch_method": "fxembed_public",
+      "last_error": null,
+      "failure_cause": null,
+      "failure_attempts": null
+    },
     "yahoo_realtime_konami_style": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T00:56:04.927753+00:00",
+      "last_success_at": "2026-12-28T06:58:46.305047+00:00",
       "last_candidate_at": "2026-12-01T07:41:04.010388+00:00",
       "consecutive_failures": 0,
       "http_status": 404,
@@ -21960,7 +22052,7 @@
     },
     "yahoo_realtime_lorcana_official": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T00:56:28.101632+00:00",
+      "last_success_at": "2026-12-28T06:59:09.471324+00:00",
       "last_candidate_at": "2026-11-08T11:23:16.727782+00:00",
       "consecutive_failures": 0,
       "http_status": 404,
@@ -21994,8 +22086,9 @@
           "diagnostics": {
             "account_posts": 40,
             "disallowed_application": 2,
-            "image_only_candidate": 2,
+            "image_only_candidate": 3,
             "image_only_ocr_cache_hit": 2,
+            "image_only_ocr_read": 1,
             "not_application_announcement": 38
           },
           "http_status": 200,
@@ -22008,58 +22101,18 @@
     },
     "yahoo_realtime_magi_sendai": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:12:18.638064+00:00",
+      "last_success_at": "2026-12-28T07:15:27.938231+00:00",
       "last_candidate_at": "2026-10-23T14:28:50.287385+00:00",
       "consecutive_failures": 0,
-      "http_status": 404,
-      "fetch_method": "http",
-      "last_error": "http_status_404",
-      "failure_cause": "http_status_404",
-      "failure_attempts": 1,
-      "routes": {
-        "https://api.fxtwitter.com/2/profile/magi_sendai/statuses?count=20": {
-          "error": "http_status_404",
-          "failure_attempts": 1,
-          "failure_cause": "http_status_404",
-          "http_status": 404,
-          "parsed_count": 0,
-          "prior_failure_attempts": null,
-          "prior_failure_cause": null,
-          "root": true,
-          "status": "fetch_failed"
-        },
-        "https://search.yahoo.co.jp/realtime/search?p=id%3Amagi_sendai%20%E6%8A%BD%E9%81%B8&ei=UTF-8": {
-          "alerts": [],
-          "diagnostics": {
-            "account_posts": 1,
-            "disallowed_application": 1
-          },
-          "http_status": 200,
-          "parsed_count": 0,
-          "retailer_ids": [],
-          "root": true,
-          "status": "parsed_empty"
-        },
-        "https://search.yahoo.co.jp/realtime/search?p=id%3Amagi_sendai&ei=UTF-8": {
-          "alerts": [],
-          "diagnostics": {
-            "account_posts": 40,
-            "disallowed_application": 1,
-            "image_only_candidate": 38,
-            "image_only_ocr_cache_hit": 38,
-            "not_application_announcement": 39
-          },
-          "http_status": 200,
-          "parsed_count": 0,
-          "retailer_ids": [],
-          "root": true,
-          "status": "parsed_empty"
-        }
-      }
+      "http_status": 200,
+      "fetch_method": "fxembed_public",
+      "last_error": null,
+      "failure_cause": null,
+      "failure_attempts": null
     },
     "yahoo_realtime_mandai_furukawa": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:11:26.368687+00:00",
+      "last_success_at": "2026-12-28T07:14:38.351179+00:00",
       "last_candidate_at": "2026-11-26T05:17:17.804410+00:00",
       "consecutive_failures": 0,
       "http_status": 404,
@@ -22107,7 +22160,7 @@
     },
     "yahoo_realtime_mint_sendai": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:07:58.198650+00:00",
+      "last_success_at": "2026-12-28T07:12:06.144479+00:00",
       "last_candidate_at": "2026-12-09T16:49:11.425814+00:00",
       "consecutive_failures": 0,
       "http_status": 404,
@@ -22143,9 +22196,9 @@
           "alerts": [],
           "diagnostics": {
             "account_posts": 40,
-            "image_only_candidate": 6,
-            "image_only_ocr_cache_hit": 5,
-            "image_only_ocr_read": 1,
+            "image_only_candidate": 9,
+            "image_only_ocr_cache_hit": 6,
+            "image_only_ocr_read": 3,
             "not_application_announcement": 40
           },
           "http_status": 200,
@@ -22160,7 +22213,7 @@
       "outcome": "failed",
       "last_success_at": "2026-12-27T19:46:35.979508+00:00",
       "last_candidate_at": "2026-11-30T04:16:14.857605+00:00",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "http_status": 404,
       "fetch_method": "http",
       "last_error": "http_status_404",
@@ -22211,7 +22264,7 @@
     },
     "yahoo_realtime_onepiece_premium_bandai": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:01:18.846231+00:00",
+      "last_success_at": "2026-12-28T07:03:11.612992+00:00",
       "last_candidate_at": "2026-11-18T13:55:02.295963+00:00",
       "consecutive_failures": 0,
       "http_status": 200,
@@ -22222,54 +22275,18 @@
     },
     "yahoo_realtime_pokedou_kitakami": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:13:27.970326+00:00",
+      "last_success_at": "2026-12-28T07:18:29.455052+00:00",
       "last_candidate_at": "2026-11-27T10:19:03.339194+00:00",
       "consecutive_failures": 0,
-      "http_status": 404,
-      "fetch_method": "http",
-      "last_error": "http_status_404",
-      "failure_cause": "http_status_404",
-      "failure_attempts": 1,
-      "routes": {
-        "https://api.fxtwitter.com/2/profile/pokedou_kitakam/statuses?count=20": {
-          "error": "http_status_404",
-          "failure_attempts": 1,
-          "failure_cause": "http_status_404",
-          "http_status": 404,
-          "parsed_count": 0,
-          "prior_failure_attempts": null,
-          "prior_failure_cause": null,
-          "root": true,
-          "status": "fetch_failed"
-        },
-        "https://search.yahoo.co.jp/realtime/search?p=id%3APokedou_Kitakam%20%E6%8A%BD%E9%81%B8&ei=UTF-8": {
-          "alerts": [],
-          "diagnostics": {},
-          "http_status": 200,
-          "parsed_count": 0,
-          "retailer_ids": [],
-          "root": true,
-          "status": "parsed_empty"
-        },
-        "https://search.yahoo.co.jp/realtime/search?p=id%3APokedou_Kitakam&ei=UTF-8": {
-          "alerts": [],
-          "diagnostics": {
-            "account_posts": 40,
-            "image_only_candidate": 6,
-            "image_only_ocr_cache_hit": 6,
-            "not_application_announcement": 40
-          },
-          "http_status": 200,
-          "parsed_count": 0,
-          "retailer_ids": [],
-          "root": true,
-          "status": "parsed_empty"
-        }
-      }
+      "http_status": 200,
+      "fetch_method": "fxembed_public",
+      "last_error": null,
+      "failure_cause": null,
+      "failure_attempts": null
     },
     "yahoo_realtime_pokedou_morioka": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:13:04.786794+00:00",
+      "last_success_at": "2026-12-28T07:17:27.145534+00:00",
       "last_candidate_at": "2026-12-22T10:22:35.215762+00:00",
       "consecutive_failures": 0,
       "http_status": 404,
@@ -22302,10 +22319,11 @@
           "alerts": [],
           "diagnostics": {
             "account_posts": 40,
-            "excluded_product": 5,
-            "image_only_candidate": 16,
+            "excluded_product": 4,
+            "image_only_candidate": 23,
             "image_only_ocr_cache_hit": 16,
-            "not_application_announcement": 35
+            "image_only_ocr_read": 7,
+            "not_application_announcement": 36
           },
           "http_status": 200,
           "parsed_count": 0,
@@ -22317,58 +22335,18 @@
     },
     "yahoo_realtime_pokemon_center_store": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T00:58:35.143538+00:00",
+      "last_success_at": "2026-12-28T07:00:51.192404+00:00",
       "last_candidate_at": "2026-11-27T09:41:59.671500+00:00",
       "consecutive_failures": 0,
-      "http_status": 404,
-      "fetch_method": "http",
-      "last_error": "http_status_404",
-      "failure_cause": "http_status_404",
-      "failure_attempts": 1,
-      "routes": {
-        "https://api.fxtwitter.com/2/profile/pokemoncenterpr/statuses?count=20": {
-          "error": "http_status_404",
-          "failure_attempts": 1,
-          "failure_cause": "http_status_404",
-          "http_status": 404,
-          "parsed_count": 0,
-          "prior_failure_attempts": null,
-          "prior_failure_cause": null,
-          "root": true,
-          "status": "fetch_failed"
-        },
-        "https://search.yahoo.co.jp/realtime/search?p=id%3ApokemoncenterPR%20%E3%83%9D%E3%82%B1%E3%83%A2%E3%83%B3%E3%82%AB%E3%83%BC%E3%83%89%20%E6%8A%BD%E9%81%B8&ei=UTF-8": {
-          "alerts": [],
-          "diagnostics": {
-            "account_posts": 3,
-            "application_ended": 1,
-            "old_post": 2
-          },
-          "http_status": 200,
-          "parsed_count": 0,
-          "retailer_ids": [],
-          "root": true,
-          "status": "parsed_empty"
-        },
-        "https://search.yahoo.co.jp/realtime/search?p=id%3ApokemoncenterPR&ei=UTF-8": {
-          "alerts": [],
-          "diagnostics": {
-            "account_posts": 40,
-            "application_ended": 1,
-            "disallowed_application": 9,
-            "not_application_announcement": 30
-          },
-          "http_status": 200,
-          "parsed_count": 0,
-          "retailer_ids": [],
-          "root": true,
-          "status": "parsed_empty"
-        }
-      }
+      "http_status": 200,
+      "fetch_method": "fxembed_public",
+      "last_error": null,
+      "failure_cause": null,
+      "failure_attempts": null
     },
     "yahoo_realtime_premium_bandai_onepiece": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:01:02.646304+00:00",
+      "last_success_at": "2026-12-28T07:02:48.951840+00:00",
       "last_candidate_at": "2026-12-22T10:09:01.537974+00:00",
       "consecutive_failures": 0,
       "http_status": 200,
@@ -22379,31 +22357,77 @@
     },
     "yahoo_realtime_seagull_common": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:01:44.532615+00:00",
+      "last_success_at": "2026-12-28T07:03:45.624864+00:00",
       "last_candidate_at": "2026-12-18T08:39:19.358257+00:00",
       "consecutive_failures": 0,
       "http_status": 200,
       "fetch_method": "http",
-      "last_error": null,
-      "failure_cause": null,
-      "failure_attempts": null
+      "last_error": "http_status_404",
+      "failure_cause": "http_status_404",
+      "failure_attempts": 1,
+      "routes": {
+        "https://api.fxtwitter.com/2/profile/seagulljp/statuses?count=20": {
+          "error": "http_status_404",
+          "failure_attempts": 1,
+          "failure_cause": "http_status_404",
+          "http_status": 404,
+          "parsed_count": 0,
+          "prior_failure_attempts": null,
+          "prior_failure_cause": null,
+          "root": true,
+          "status": "fetch_failed"
+        },
+        "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FSeagullJP%2Fstatus%2F2090969780274798744&omit_script=1&dnt=1": {
+          "alerts": [],
+          "diagnostics": {
+            "account_posts": 1,
+            "old_post": 1
+          },
+          "http_status": 200,
+          "parsed_count": 0,
+          "retailer_ids": [],
+          "root": true,
+          "status": "parsed_empty"
+        },
+        "https://search.yahoo.co.jp/realtime/search?p=id%3ASeagullJP%20%E6%8A%BD%E9%81%B8&ei=UTF-8": {
+          "alerts": [],
+          "diagnostics": {},
+          "http_status": 200,
+          "parsed_count": 0,
+          "retailer_ids": [],
+          "root": true,
+          "status": "parsed_empty"
+        },
+        "https://search.yahoo.co.jp/realtime/search?p=id%3ASeagullJP&ei=UTF-8": {
+          "alerts": [],
+          "diagnostics": {
+            "account_posts": 16,
+            "not_application_announcement": 16
+          },
+          "http_status": 200,
+          "parsed_count": 0,
+          "retailer_ids": [],
+          "root": true,
+          "status": "parsed_empty"
+        }
+      }
     },
     "yahoo_realtime_seven_net": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:03:00.130150+00:00",
+      "last_success_at": "2026-12-28T07:06:49.752820+00:00",
       "last_candidate_at": "2026-11-24T07:07:29.855502+00:00",
       "consecutive_failures": 0,
-      "http_status": 500,
+      "http_status": 404,
       "fetch_method": "http",
-      "last_error": "http_status_500",
-      "failure_cause": "http_status_500",
-      "failure_attempts": 3,
+      "last_error": "http_status_404",
+      "failure_cause": "http_status_404",
+      "failure_attempts": 1,
       "routes": {
         "https://api.fxtwitter.com/2/profile/7_netshopping/statuses?count=20": {
-          "error": "http_status_500",
-          "failure_attempts": 3,
-          "failure_cause": "http_status_500",
-          "http_status": 500,
+          "error": "http_status_404",
+          "failure_attempts": 1,
+          "failure_cause": "http_status_404",
+          "http_status": 404,
           "parsed_count": 0,
           "prior_failure_attempts": null,
           "prior_failure_cause": null,
@@ -22429,8 +22453,10 @@
           "alerts": [],
           "diagnostics": {
             "account_posts": 40,
-            "disallowed_application": 2,
-            "not_application_announcement": 38
+            "disallowed_application": 1,
+            "image_only_candidate": 8,
+            "image_only_ocr_read": 8,
+            "not_application_announcement": 39
           },
           "http_status": 200,
           "parsed_count": 0,
@@ -22442,18 +22468,64 @@
     },
     "yahoo_realtime_tcgpit_sendai": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:15:25.868676+00:00",
-      "last_candidate_at": "2026-12-28T01:15:25.868676+00:00",
+      "last_success_at": "2026-12-28T07:22:58.629297+00:00",
+      "last_candidate_at": "2026-12-28T07:22:58.629297+00:00",
       "consecutive_failures": 0,
-      "http_status": 200,
-      "fetch_method": "fxembed_public",
-      "last_error": null,
-      "failure_cause": null,
-      "failure_attempts": null
+      "http_status": 404,
+      "fetch_method": "http",
+      "last_error": "http_status_404",
+      "failure_cause": "http_status_404",
+      "failure_attempts": 1,
+      "routes": {
+        "https://api.fxtwitter.com/2/profile/tcgpit_sendai/statuses?count=20": {
+          "error": "http_status_404",
+          "failure_attempts": 1,
+          "failure_cause": "http_status_404",
+          "http_status": 404,
+          "parsed_count": 0,
+          "prior_failure_attempts": null,
+          "prior_failure_cause": null,
+          "root": true,
+          "status": "fetch_failed"
+        },
+        "https://search.yahoo.co.jp/realtime/search?p=id%3Atcgpit_sendai%20%E6%8A%BD%E9%81%B8&ei=UTF-8": {
+          "alerts": [],
+          "diagnostics": {
+            "accepted_post": 1,
+            "account_posts": 7,
+            "application_ended": 2,
+            "disallowed_application": 1,
+            "not_application_announcement": 2,
+            "unclassified_lottery": 1
+          },
+          "http_status": 200,
+          "parsed_count": 1,
+          "retailer_ids": [
+            "tcgpit_sendai"
+          ],
+          "root": true,
+          "status": "parsed"
+        },
+        "https://search.yahoo.co.jp/realtime/search?p=id%3Atcgpit_sendai&ei=UTF-8": {
+          "alerts": [],
+          "diagnostics": {
+            "account_posts": 40,
+            "image_only_candidate": 12,
+            "image_only_ocr_cache_hit": 8,
+            "image_only_ocr_read": 4,
+            "not_application_announcement": 40
+          },
+          "http_status": 200,
+          "parsed_count": 0,
+          "retailer_ids": [],
+          "root": true,
+          "status": "parsed_empty"
+        }
+      }
     },
     "yahoo_realtime_toreca_douraku_sendai": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:11:55.305632+00:00",
+      "last_success_at": "2026-12-28T07:15:06.813573+00:00",
       "last_candidate_at": null,
       "consecutive_failures": 0,
       "http_status": 200,
@@ -22513,8 +22585,9 @@
           "alerts": [],
           "diagnostics": {
             "account_posts": 40,
-            "image_only_candidate": 24,
+            "image_only_candidate": 25,
             "image_only_ocr_cache_hit": 24,
+            "image_only_ocr_read": 1,
             "not_application_announcement": 40
           },
           "http_status": 200,
@@ -22527,8 +22600,8 @@
     },
     "yahoo_realtime_torecano_mizusawa": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:09:14.574631+00:00",
-      "last_candidate_at": "2026-12-28T01:09:14.574631+00:00",
+      "last_success_at": "2026-12-28T07:12:59.501788+00:00",
+      "last_candidate_at": "2026-12-28T07:12:59.501788+00:00",
       "consecutive_failures": 0,
       "http_status": 404,
       "fetch_method": "http",
@@ -22572,8 +22645,9 @@
             "accepted_post": 1,
             "account_posts": 40,
             "closed_or_result_notice": 1,
-            "image_only_candidate": 4,
+            "image_only_candidate": 5,
             "image_only_ocr_cache_hit": 4,
+            "image_only_ocr_read": 1,
             "not_application_announcement": 38
           },
           "http_status": 200,
@@ -22588,7 +22662,7 @@
     },
     "yahoo_realtime_torecaplaza55": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:01:32.009184+00:00",
+      "last_success_at": "2026-12-28T07:03:25.816833+00:00",
       "last_candidate_at": "2026-12-16T14:20:14.068264+00:00",
       "consecutive_failures": 0,
       "http_status": 200,
@@ -22599,20 +22673,20 @@
     },
     "yahoo_realtime_tsutaya_akebono": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:06:45.606437+00:00",
+      "last_success_at": "2026-12-28T07:10:18.660679+00:00",
       "last_candidate_at": "2026-12-02T07:05:44.057172+00:00",
       "consecutive_failures": 0,
       "http_status": 200,
       "fetch_method": "http",
-      "last_error": "http_status_404",
-      "failure_cause": "http_status_404",
-      "failure_attempts": 1,
+      "last_error": "http_status_500",
+      "failure_cause": "http_status_500",
+      "failure_attempts": 3,
       "routes": {
         "https://api.fxtwitter.com/2/profile/akebonotoreka/statuses?count=20": {
-          "error": "http_status_404",
-          "failure_attempts": 1,
-          "failure_cause": "http_status_404",
-          "http_status": 404,
+          "error": "http_status_500",
+          "failure_attempts": 3,
+          "failure_cause": "http_status_500",
+          "http_status": 500,
           "parsed_count": 0,
           "prior_failure_attempts": null,
           "prior_failure_cause": null,
@@ -22647,8 +22721,9 @@
           "alerts": [],
           "diagnostics": {
             "account_posts": 40,
-            "image_only_candidate": 2,
+            "image_only_candidate": 3,
             "image_only_ocr_cache_hit": 2,
+            "image_only_ocr_read": 1,
             "not_application_announcement": 40
           },
           "http_status": 200,
@@ -22661,7 +22736,7 @@
     },
     "yahoo_realtime_tsutaya_ichinoseki": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:07:09.023544+00:00",
+      "last_success_at": "2026-12-28T07:10:38.721352+00:00",
       "last_candidate_at": "2026-11-25T12:53:08.469477+00:00",
       "consecutive_failures": 0,
       "http_status": 200,
@@ -22723,20 +22798,20 @@
     },
     "yahoo_realtime_tsutaya_ichinoseki_store": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:08:51.229954+00:00",
+      "last_success_at": "2026-12-28T07:12:37.313555+00:00",
       "last_candidate_at": "2026-12-09T16:49:56.563611+00:00",
       "consecutive_failures": 0,
-      "http_status": 500,
+      "http_status": 404,
       "fetch_method": "http",
-      "last_error": "http_status_500",
-      "failure_cause": "http_status_500",
-      "failure_attempts": 3,
+      "last_error": "http_status_404",
+      "failure_cause": "http_status_404",
+      "failure_attempts": 1,
       "routes": {
         "https://api.fxtwitter.com/2/profile/tsutayaichi0412/statuses?count=20": {
-          "error": "http_status_500",
-          "failure_attempts": 3,
-          "failure_cause": "http_status_500",
-          "http_status": 500,
+          "error": "http_status_404",
+          "failure_attempts": 1,
+          "failure_cause": "http_status_404",
+          "http_status": 404,
           "parsed_count": 0,
           "prior_failure_attempts": null,
           "prior_failure_cause": null,
@@ -22793,7 +22868,7 @@
     },
     "yahoo_realtime_tsutaya_nakazato": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:09:37.509855+00:00",
+      "last_success_at": "2026-12-28T07:13:19.279984+00:00",
       "last_candidate_at": "2026-11-23T09:13:34.302816+00:00",
       "consecutive_failures": 0,
       "http_status": 404,
@@ -22840,7 +22915,7 @@
     },
     "yahoo_realtime_tsutaya_sanuma": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:07:32.094687+00:00",
+      "last_success_at": "2026-12-28T07:11:35.015021+00:00",
       "last_candidate_at": "2026-11-25T12:54:58.549675+00:00",
       "consecutive_failures": 0,
       "http_status": 404,
@@ -22864,8 +22939,9 @@
           "alerts": [],
           "diagnostics": {
             "account_posts": 40,
-            "image_only_candidate": 10,
+            "image_only_candidate": 12,
             "image_only_ocr_cache_hit": 10,
+            "image_only_ocr_read": 2,
             "not_application_announcement": 40
           },
           "http_status": 200,
@@ -22891,105 +22967,29 @@
     },
     "yahoo_realtime_tsutaya_tsukidate": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:13:50.874731+00:00",
+      "last_success_at": "2026-12-28T07:18:38.072756+00:00",
       "last_candidate_at": "2026-09-06T07:06:00.690365+00:00",
       "consecutive_failures": 0,
-      "http_status": 404,
-      "fetch_method": "http",
-      "last_error": "http_status_404",
-      "failure_cause": "http_status_404",
-      "failure_attempts": 1,
-      "routes": {
-        "https://api.fxtwitter.com/2/profile/tsukidateten/statuses?count=20": {
-          "error": "http_status_404",
-          "failure_attempts": 1,
-          "failure_cause": "http_status_404",
-          "http_status": 404,
-          "parsed_count": 0,
-          "prior_failure_attempts": null,
-          "prior_failure_cause": null,
-          "root": true,
-          "status": "fetch_failed"
-        },
-        "https://search.yahoo.co.jp/realtime/search?p=id%3Atsukidateten%20%E6%8A%BD%E9%81%B8&ei=UTF-8": {
-          "alerts": [],
-          "diagnostics": {},
-          "http_status": 200,
-          "parsed_count": 0,
-          "retailer_ids": [],
-          "root": true,
-          "status": "parsed_empty"
-        },
-        "https://search.yahoo.co.jp/realtime/search?p=id%3Atsukidateten&ei=UTF-8": {
-          "alerts": [],
-          "diagnostics": {
-            "account_posts": 7,
-            "not_application_announcement": 7
-          },
-          "http_status": 200,
-          "parsed_count": 0,
-          "retailer_ids": [],
-          "root": true,
-          "status": "parsed_empty"
-        }
-      }
+      "http_status": 200,
+      "fetch_method": "fxembed_public",
+      "last_error": null,
+      "failure_cause": null,
+      "failure_attempts": null
     },
     "yahoo_realtime_yodobashi": {
-      "outcome": "failed",
-      "last_success_at": "2026-12-27T14:31:10.361771+00:00",
+      "outcome": "success",
+      "last_success_at": "2026-12-28T07:01:17.687878+00:00",
       "last_candidate_at": null,
-      "consecutive_failures": 2,
-      "http_status": 404,
-      "fetch_method": "http",
-      "last_error": "http_status_404",
-      "failure_cause": "http_status_404",
-      "failure_attempts": 1,
-      "routes": {
-        "https://api.fxtwitter.com/2/profile/yodobashi_x/statuses?count=20": {
-          "error": "http_status_404",
-          "failure_attempts": 1,
-          "failure_cause": "http_status_404",
-          "http_status": 404,
-          "parsed_count": 0,
-          "prior_failure_attempts": null,
-          "prior_failure_cause": null,
-          "root": true,
-          "status": "fetch_failed"
-        },
-        "https://search.yahoo.co.jp/realtime/search?p=id%3AYodobashi_X%20%E6%8A%BD%E9%81%B8&ei=UTF-8": {
-          "alerts": [],
-          "diagnostics": {
-            "account_posts": 29,
-            "disallowed_application": 21,
-            "not_application_announcement": 6,
-            "unclassified_lottery": 2
-          },
-          "http_status": 200,
-          "parsed_count": 0,
-          "retailer_ids": [],
-          "root": true,
-          "status": "parsed_empty"
-        },
-        "https://search.yahoo.co.jp/realtime/search?p=id%3AYodobashi_X&ei=UTF-8": {
-          "alerts": [],
-          "diagnostics": {
-            "account_posts": 40,
-            "disallowed_application": 8,
-            "image_only_candidate": 2,
-            "image_only_ocr_cache_hit": 2,
-            "not_application_announcement": 32
-          },
-          "http_status": 200,
-          "parsed_count": 0,
-          "retailer_ids": [],
-          "root": true,
-          "status": "parsed_empty"
-        }
-      }
+      "consecutive_failures": 0,
+      "http_status": 200,
+      "fetch_method": "fxembed_public",
+      "last_error": null,
+      "failure_cause": null,
+      "failure_attempts": null
     },
     "yahoo_realtime_yorozuya_morioka": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:10:23.392033+00:00",
+      "last_success_at": "2026-12-28T07:13:58.834065+00:00",
       "last_candidate_at": "2026-11-23T09:13:59.895450+00:00",
       "consecutive_failures": 0,
       "http_status": 404,
@@ -23036,7 +23036,7 @@
     },
     "yahoo_realtime_yorozuya_shiwa": {
       "outcome": "success",
-      "last_success_at": "2026-12-28T01:10:00.630152+00:00",
+      "last_success_at": "2026-12-28T07:13:39.035451+00:00",
       "last_candidate_at": "2026-11-23T09:13:47.247621+00:00",
       "consecutive_failures": 0,
       "http_status": 404,
@@ -23071,10 +23071,10 @@
         "https://search.yahoo.co.jp/realtime/search?p=id%3AShiwaten_card&ei=UTF-8": {
           "alerts": [],
           "diagnostics": {
-            "account_posts": 19,
+            "account_posts": 17,
             "image_only_candidate": 1,
             "image_only_ocr_cache_hit": 1,
-            "not_application_announcement": 19
+            "not_application_announcement": 17
           },
           "http_status": 200,
           "parsed_count": 0,
@@ -23093,7 +23093,7 @@
       ],
       "last_success_at": "2026-10-21T01:32:21.232369+00:00",
       "last_candidate_at": null,
-      "consecutive_failures": 234,
+      "consecutive_failures": 235,
       "http_status": null,
       "fetch_method": "http",
       "last_error": "host_circuit_open",
@@ -23132,18 +23132,18 @@
       ],
       "last_success_at": null,
       "last_candidate_at": null,
-      "consecutive_failures": 700,
-      "http_status": null,
+      "consecutive_failures": 701,
+      "http_status": 403,
       "fetch_method": "http",
-      "last_error": "http_fetch_failed:ReadTimeout",
-      "failure_cause": "ReadTimeout",
-      "failure_attempts": 2,
+      "last_error": "http_status_403",
+      "failure_cause": "http_status_403",
+      "failure_attempts": 1,
       "routes": {
         "https://limited.yodobashi.com/entry/shared/": {
-          "error": "http_fetch_failed:ReadTimeout",
-          "failure_attempts": 2,
-          "failure_cause": "ReadTimeout",
-          "http_status": null,
+          "error": "http_status_403",
+          "failure_attempts": 1,
+          "failure_cause": "http_status_403",
+          "http_status": 403,
           "parsed_count": 0,
           "prior_failure_attempts": null,
           "prior_failure_cause": null,
@@ -23153,15 +23153,39 @@
       }
     },
     "yugioh_official_products": {
-      "outcome": "success",
+      "outcome": "failed",
       "last_success_at": "2026-12-28T00:54:15.766337+00:00",
       "last_candidate_at": "2026-12-28T00:54:15.766337+00:00",
-      "consecutive_failures": 0,
-      "http_status": 200,
+      "consecutive_failures": 1,
+      "http_status": 403,
       "fetch_method": "http",
-      "last_error": null,
-      "failure_cause": null,
-      "failure_attempts": null
+      "last_error": "host_circuit_open",
+      "failure_cause": "http_status_403",
+      "failure_attempts": 2,
+      "routes": {
+        "https://www.yugioh-card.com/japan/event/": {
+          "error": "host_circuit_open",
+          "failure_attempts": 2,
+          "failure_cause": "http_status_403",
+          "http_status": 403,
+          "parsed_count": 0,
+          "prior_failure_attempts": null,
+          "prior_failure_cause": null,
+          "root": true,
+          "status": "fetch_failed"
+        },
+        "https://www.yugioh-card.com/japan/products/": {
+          "error": "http_status_403",
+          "failure_attempts": 1,
+          "failure_cause": "http_status_403",
+          "http_status": 403,
+          "parsed_count": 0,
+          "prior_failure_attempts": null,
+          "prior_failure_cause": null,
+          "root": true,
+          "status": "fetch_failed"
+        }
+      }
     }
   },
   "ocr_pending_count": 0
