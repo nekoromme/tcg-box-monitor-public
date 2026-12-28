@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "reviewedAt": 1797845853344,
-  "nextReviewAt": 1798450653344,
+  "reviewedAt": 1798460422377,
+  "nextReviewAt": 1799065222377,
   "scope": "監視店の在庫履歴。市場全体の成約価格ではありません。候補の提示のみで停止・再開はしません。",
   "products": [
     {
@@ -14,9 +14,24 @@
     {
       "productId": "gundam-gd05",
       "name": "Freedom Ascension",
-      "status": "insufficient_evidence",
-      "reason": "継続在庫の根拠不足。現在の設定を維持",
-      "evidence": []
+      "status": "pause_candidate",
+      "reason": "定価105%以下の在庫を同一店で24時間以上・3回以上観測",
+      "evidence": [
+        {
+          "url": "https://www.cardmax.jp/shop/shopdetail.html?brandcode=000000219311&search=BOX&sort=",
+          "price": 5990,
+          "from": 1798231110236,
+          "through": 1798460039190,
+          "samples": 460
+        },
+        {
+          "url": "https://www.cardmax.jp/shop/shopdetail.html?brandcode=000000219311&search=Freedom+Ascension&sort=",
+          "price": 5990,
+          "from": 1798231078521,
+          "through": 1798460411589,
+          "samples": 461
+        }
+      ]
     },
     {
       "productId": "pokemon-m6a",
@@ -111,9 +126,9 @@
         {
           "url": "https://store.shopping.yahoo.co.jp/suns-online-store/2j-m7v4-ghoz.html",
           "price": 6300,
-          "from": 1797703463703,
-          "through": 1797845262894,
-          "samples": 47
+          "from": 1798049524028,
+          "through": 1798460411861,
+          "samples": 125
         }
       ]
     },
@@ -225,15 +240,15 @@
           "url": "https://www.cardmax.jp/shop/shopdetail.html?brandcode=000000234238&search=%A5%CF%A5%A4%A5%DA%A5%EA%A5%A2%A5%B7%A5%C6%A5%A3&sort=",
           "price": 5280,
           "from": 1797626431641,
-          "through": 1797845423288,
-          "samples": 65
+          "through": 1798457597068,
+          "samples": 243
         },
         {
           "url": "https://www.cardmax.jp/shop/shopdetail.html?brandcode=000000234238&search=BOX&sort=",
           "price": 5280,
           "from": 1797525940868,
-          "through": 1797844188226,
-          "samples": 94
+          "through": 1798457723672,
+          "samples": 272
         }
       ]
     },
@@ -247,8 +262,8 @@
           "url": "https://www.torecolo.jp/shop/g/g4904810093589/",
           "price": 5280,
           "from": 1797649939662,
-          "through": 1797843376761,
-          "samples": 72
+          "through": 1798459325351,
+          "samples": 302
         }
       ]
     },
@@ -262,8 +277,8 @@
           "url": "https://www.torecolo.jp/shop/g/g4904810093565/",
           "price": 5280,
           "from": 1797649875465,
-          "through": 1797845845117,
-          "samples": 73
+          "through": 1798459293054,
+          "samples": 301
         }
       ]
     },
@@ -305,15 +320,15 @@
           "url": "https://www.cardmax.jp/shop/shopdetail.html?brandcode=000000236145&search=REVOLUTION+BOOSTER+-+%CA%FD%B3%A6%A1%A6%A5%DE%A5%EA%A5%F3%A5%BB%A5%B9%A1%A6%A5%B4%A1%BC%A5%B9%A5%C8%A5%EA%A5%C3%A5%AF+-&sort=",
           "price": 3960,
           "from": 1797526006474,
-          "through": 1797844327617,
-          "samples": 94
+          "through": 1798457369936,
+          "samples": 273
         },
         {
           "url": "https://www.cardmax.jp/shop/shopdetail.html?brandcode=000000236145&search=BOX&sort=",
           "price": 3960,
-          "from": 1797525844292,
-          "through": 1797844592409,
-          "samples": 94
+          "from": 1798231014386,
+          "through": 1798457238182,
+          "samples": 66
         }
       ]
     },
@@ -340,6 +355,13 @@
     },
     {
       "productId": "yugioh-/japan/products/",
+      "name": "HEROIC SPECTACLE",
+      "status": "insufficient_evidence",
+      "reason": "継続在庫の根拠不足。現在の設定を維持",
+      "evidence": []
+    },
+    {
+      "productId": "yugioh-/japan/products/rc05/",
       "name": "RARITY COLLECTION  -CLIMAX SCENE EDITION-",
       "status": "insufficient_evidence",
       "reason": "継続在庫の根拠不足。現在の設定を維持",
